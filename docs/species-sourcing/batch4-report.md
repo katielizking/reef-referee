@@ -44,3 +44,7 @@ FishBase was read for every species as a cross-check. FishBase mostly gives wild
 - **Banded archerfish** does best in brackish water (Seriously Fish); FishTankr has no brackish note.
 - **Group wording the sources don't support:** flying fox (Seriously Fish: keep singly), Nicaragua cichlid (a mated pair), peaceful betta (best in a pair), striped goby cichlid (singly or a pair).
 - **Name notes:** flying fox is now spelled Epalzeorhynchos kalopterum; the Cairns rainbowfish is Cairnsichthys rhombosomoides (FishTankr's Seriously Fish link misspells it); Mamberamo rainbowfish sold from the Sepik are usually Glossolepis kabia (ANGFA).
+
+## Follow-up: batch 5
+
+Batches 2 and 4 skipped rows already marked medium or high confidence, to avoid overwriting reviewed data. After batch 4 went live, a check of the croaking gourami page showed it still at 4.1 cm: those labels came from an earlier, unaudited pass on 20 Sep 2026. Of the 81 rows skipped this way, 66 already matched Seriously Fish. `species_sourcing_batch5.sql` updates the other 15 with the same rules: bleeding heart tetra, spotted blue-eye, red-chin panchax, six-barred panchax, croaking gourami, three-lined pencilfish, bucktooth tetra, Cuming's barb, dawn tetra, dwarf tiger barb, greater scissortail rasbora, lyretail checkerboard cichlid, redbreast acara and both stingrays.
