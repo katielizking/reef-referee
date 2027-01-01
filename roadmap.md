@@ -28,7 +28,7 @@
 - [x] 1.2 Start a cycling log from the calculator results
 - [x] 1.3 Account prompt after a guest saves a plan
 - [x] 1.4 Starter water follows the first fish added
-- [ ] 2.1 Source the 118 species with no care source link, in batches of about 30
+- [ ] 2.1 Source the species with no care source link: batch 1 of 30 done (A to D), 88 left; published figures for 72 more are fetched, 16 need a manual lookup
 - [ ] 2.2 Set published minimum group sizes (69 shoaling species carry exactly 6)
 - [ ] 2.3 Same-species rules: fill fields, then engine rules one at a time with tests
 - [ ] 2.4 Review the 35 predator flags against sources
