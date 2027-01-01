@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { absoluteUrl, ogImage } from "@/lib/site";
 import { useSuspenseQuery, queryOptions } from "@tanstack/react-query";
 import { Suspense } from "react";
-import { Copy, Loader2, Printer, Share2, WandSparkles } from "lucide-react";
+import { Copy, Loader2, MessageSquareText, Printer, Share2, WandSparkles } from "lucide-react";
 import { toast } from "sonner";
 
 import { loadTankBySlug } from "@/lib/data";
@@ -15,6 +15,8 @@ import { ClientOnlyTankScene } from "@/components/tank3d/ClientOnlyTankScene";
 import { ScorecardPanel } from "@/components/Scorecard";
 import { InvertebrateChecks } from "@/components/InvertebratePanel";
 import { TankReport } from "@/components/TankReport";
+import { welfareVerdictFor } from "@/lib/welfare-verdict";
+import { forumSummary } from "@/lib/forum-summary";
 
 const tankQuery = (slug: string) =>
   queryOptions({
@@ -26,22 +28,69 @@ const tankQuery = (slug: string) =>
     },
   });
 
+type SharedTankData = NonNullable<Awaited<ReturnType<typeof loadTankBySlug>>>;
+
+/** The saved row as planner state, so the page and its preview score the same plan. */
+function tankStateFrom(data: SharedTankData): TankState {
+  return {
+    name: data.tank.name,
+    length_cm: data.tank.length_cm,
+    width_cm: data.tank.width_cm,
+    height_cm: data.tank.height_cm,
+    filter: data.filter,
+    extra_filters: data.filters,
+    maintenance_frequency: data.tank.maintenance_frequency,
+    biological_media_level:
+      data.tank.biological_media_level ?? data.filter?.biological_media_level ?? "standard",
+    filter_maturity: data.tank.filter_maturity ?? "unknown",
+    cycle_status: data.tank.cycle_status ?? "unknown",
+    cycle_method: data.tank.cycle_method ?? "unknown",
+    tank_age_weeks: data.tank.tank_age_weeks ?? null,
+    ammonia_mg_l: data.tank.ammonia_mg_l ?? null,
+    nitrite_mg_l: data.tank.nitrite_mg_l ?? null,
+    nitrate_mg_l: data.tank.nitrate_mg_l ?? null,
+    water_tested_on: data.tank.water_tested_on ?? null,
+    seeded_media: data.tank.seeded_media ?? false,
+    target_ph: data.tank.target_ph,
+    target_temp_c: data.tank.target_temp_c,
+    plant_density: data.tank.plant_density,
+    tank_shape: data.tank.tank_shape ?? "rectangle",
+    substrate: data.tank.substrate ?? "gravel",
+    has_heater: data.tank.has_heater ?? true,
+    has_light: data.tank.has_light ?? true,
+    has_co2: data.tank.has_co2 ?? false,
+    species: data.species,
+    invertebrates: data.invertebrates,
+    plants: data.plants,
+    hardscape: data.hardscape,
+  };
+}
+
+/** One line for link previews, so a pasted link shows the verdict before anyone clicks. */
+function previewDescription(data: SharedTankData | undefined): string {
+  if (!data) return "A tank plan shared from FishTankr.";
+  const state = tankStateFrom(data);
+  const scorecard = scoreTank(scoringState(state));
+  const litres = Math.round(litresOf(state));
+  if (scorecard.overall === null) return `A ${litres} L tank plan shared from FishTankr.`;
+  const fish = state.species.reduce((n, row) => n + row.quantity, 0);
+  const verdict = welfareVerdictFor(scorecard).label.toLowerCase();
+  const plan = `${litres} L, ${fish} fish, ${state.species.length} species`;
+  return `Welfare score ${scorecard.overall}/100, ${verdict}. ${plan}. Checked with FishTankr.`;
+}
+
 export const Route = createFileRoute("/t/$slug")({
   loader: ({ context, params }) => context.queryClient.ensureQueryData(tankQuery(params.slug)),
   head: ({ loaderData, params }) => {
     const name = loaderData?.tank.name ?? "Shared tank";
+    const description = previewDescription(loaderData);
     return {
       meta: [
         { title: `${name} | FishTankr` },
-        {
-          name: "description",
-          content: `${name}: a tank plan shared from FishTankr.`,
-        },
+        { name: "description", content: `${name}: ${description}` },
         { property: "og:title", content: `${name} | FishTankr` },
-        {
-          property: "og:description",
-          content: "A tank plan shared from FishTankr.",
-        },
+        { property: "og:description", content: description },
+        { name: "twitter:description", content: description },
         { property: "og:type", content: "article" },
         { property: "og:url", content: absoluteUrl(`/t/${params.slug}`) },
         ...ogImage("/og/plan.png"),
@@ -96,38 +145,7 @@ function SharedTankBody() {
   const { slug } = Route.useParams();
   const { data } = useSuspenseQuery(tankQuery(slug));
 
-  const state: TankState = {
-    name: data.tank.name,
-    length_cm: data.tank.length_cm,
-    width_cm: data.tank.width_cm,
-    height_cm: data.tank.height_cm,
-    filter: data.filter,
-    extra_filters: data.filters,
-    maintenance_frequency: data.tank.maintenance_frequency,
-    biological_media_level:
-      data.tank.biological_media_level ?? data.filter?.biological_media_level ?? "standard",
-    filter_maturity: data.tank.filter_maturity ?? "unknown",
-    cycle_status: data.tank.cycle_status ?? "unknown",
-    cycle_method: data.tank.cycle_method ?? "unknown",
-    tank_age_weeks: data.tank.tank_age_weeks ?? null,
-    ammonia_mg_l: data.tank.ammonia_mg_l ?? null,
-    nitrite_mg_l: data.tank.nitrite_mg_l ?? null,
-    nitrate_mg_l: data.tank.nitrate_mg_l ?? null,
-    water_tested_on: data.tank.water_tested_on ?? null,
-    seeded_media: data.tank.seeded_media ?? false,
-    target_ph: data.tank.target_ph,
-    target_temp_c: data.tank.target_temp_c,
-    plant_density: data.tank.plant_density,
-    tank_shape: data.tank.tank_shape ?? "rectangle",
-    substrate: data.tank.substrate ?? "gravel",
-    has_heater: data.tank.has_heater ?? true,
-    has_light: data.tank.has_light ?? true,
-    has_co2: data.tank.has_co2 ?? false,
-    species: data.species,
-    invertebrates: data.invertebrates,
-    plants: data.plants,
-    hardscape: data.hardscape,
-  };
+  const state = tankStateFrom(data);
   const scorecard = scoreTank(scoringState(state));
   const [units] = useUnitSystem();
   const litres = Math.round(litresOf(state));
@@ -136,6 +154,14 @@ function SharedTankBody() {
     const url = window.location.href;
     await navigator.clipboard.writeText(url);
     toast.success("Tank link copied");
+  }
+
+  async function copyForForum() {
+    const url = absoluteUrl(`/t/${slug}`);
+    await navigator.clipboard.writeText(forumSummary(scorecard, state, { url, units }));
+    toast.success("Forum post copied", {
+      description: "Paste it into your post. It includes the score, top issues and this link.",
+    });
   }
 
   async function shareTank() {
@@ -185,6 +211,14 @@ function SharedTankBody() {
           >
             <Copy className="h-4 w-4" aria-hidden />
             Copy link
+          </button>
+          <button
+            type="button"
+            onClick={() => void copyForForum()}
+            className="inline-flex items-center gap-1.5 rounded-xl border bg-card px-4 py-2 text-sm font-semibold text-foreground hover:bg-muted"
+          >
+            <MessageSquareText className="h-4 w-4" aria-hidden />
+            Copy for a forum post
           </button>
           <Link
             to="/calculator"

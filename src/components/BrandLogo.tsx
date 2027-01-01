@@ -4,21 +4,28 @@ interface BrandLogoProps {
   /** Rendered height in pixels. */
   size?: number;
   className?: string;
+  /**
+   * Hide the wordmark from screen readers. Use it when the logo sits inside a link or
+   * button that already carries its own label, so the name is not read twice.
+   */
+  decorative?: boolean;
 }
 
 /**
  * FishTankr wordmark: the lower half of the letters sits below a waterline and takes
  * the glow blue, as if the name is half submerged.
  */
-export function BrandLogo({ size = 32, className }: BrandLogoProps) {
+export function BrandLogo({ size = 32, className, decorative = false }: BrandLogoProps) {
   const clipId = `ft-water-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   return (
     <svg
       viewBox="0 0 132 36"
       width={Math.round(size * (132 / 36))}
       height={size}
-      role="img"
-      aria-label="FishTankr"
+      role={decorative ? undefined : "img"}
+      aria-label={decorative ? undefined : "FishTankr"}
+      aria-hidden={decorative ? true : undefined}
+      focusable="false"
       className={`block shrink-0 ${className ?? ""}`}
     >
       <defs>
@@ -30,6 +37,7 @@ export function BrandLogo({ size = 32, className }: BrandLogoProps) {
         x="0"
         y="28"
         fill="var(--foreground)"
+        aria-hidden="true"
         fontFamily="Arial, Helvetica, sans-serif"
         fontSize="32"
         fontWeight="700"

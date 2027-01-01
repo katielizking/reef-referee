@@ -30,7 +30,7 @@ function PrivacyPage() {
     <PolicyPage
       eyebrow="Privacy"
       title="Privacy and storage"
-      intro="Here’s what FishTankr stores, why we need it and what choices you have. Last updated 20 September 2026."
+      intro="Here’s what FishTankr stores, why we need it and what choices you have. Last updated 1 January 2027."
     >
       <PolicySection title="What we collect">
         <p>
@@ -74,6 +74,10 @@ function PrivacyPage() {
           Session recording is disabled. Text and element attributes are masked in automatic click
           tracking, and query strings and fragments are removed from page and referrer URLs before
           events are sent. We honour your browser’s Do Not Track setting.
+        </p>
+        <p>
+          If a fish search finds nothing, we record the search words with these events, so we know
+          which species people want added next.
         </p>
       </PolicySection>
       <PolicySection title="Browser storage">

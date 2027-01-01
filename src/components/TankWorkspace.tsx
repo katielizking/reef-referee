@@ -5,6 +5,7 @@ import {
   Download,
   ImageDown,
   Loader2,
+  MessageSquareText,
   Plus,
   Printer,
   Redo2,
@@ -42,6 +43,9 @@ import { parseSizeParam } from "@/lib/tank-links";
 import type { TankState } from "@/lib/types";
 import { absoluteUrl } from "@/lib/site";
 import { shareScoreCard } from "@/lib/share-card";
+import { copyWhenReady } from "@/lib/clipboard";
+import { forumSummary } from "@/lib/forum-summary";
+import { useUnitSystem } from "@/lib/units";
 import { recordScoreEvent } from "@/lib/commercial";
 import {
   loadTankBySlug,
@@ -305,6 +309,7 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
   const navigate = useNavigate();
   const trackedTanks = useTrackedTanks();
   const createTracked = useCreateTank();
+  const [units] = useUnitSystem();
 
   async function doSave(share: boolean) {
     try {
@@ -332,6 +337,33 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
     } finally {
       setSaving(false);
     }
+  }
+
+  /**
+   * Copy a short verdict for an "is my stocking ok?" forum post. The plan is saved
+   * first so the post can link to it; if saving fails the post still copies, with a
+   * link to the calculator instead.
+   */
+  function copyForForum() {
+    const withLink = saveTank(state, savedId)
+      .then((row) => {
+        setSavedId(row.id);
+        recordScoreEvent(scorecard);
+        return `${window.location.origin}/t/${row.share_slug}`;
+      })
+      .catch(() => undefined)
+      .then((url) => forumSummary(scorecard, state, { url, units }));
+    void copyWhenReady(withLink)
+      .then(() =>
+        toast.success("Forum post copied", {
+          description: "Paste it into your post. It includes your score, top issues and a link.",
+        }),
+      )
+      .catch((error) =>
+        toast.error("Couldn't copy the forum post", {
+          description: error instanceof Error ? error.message : "Try again.",
+        }),
+      );
   }
 
   function startCyclingLog() {
@@ -497,6 +529,19 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                       </span>
                     </DropdownMenuItem>
                     <DropdownMenuItem
+                      disabled={scorecard.overall === null}
+                      onSelect={copyForForum}
+                      className="items-start gap-2 py-2"
+                    >
+                      <MessageSquareText className="mt-0.5 h-4 w-4 shrink-0" />
+                      <span>
+                        <span className="block font-medium">Copy for a forum post</span>
+                        <span className="block text-xs text-muted-foreground">
+                          Score, top issues and a link, as plain text
+                        </span>
+                      </span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem
                       onSelect={() => window.print()}
                       className="items-start gap-2 py-2"
                     >
@@ -649,12 +694,6 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                     ) : (
                       <>
                         {next && <NextActionCard action={next} onOpenSection={openSection} />}
-                        {!state.filter && (
-                          <p className="planner-notice">
-                            Filter details missing. Choose your filter to complete the equipment
-                            check.
-                          </p>
-                        )}
                         <PreStockChecklist
                           scorecard={scorecard}
                           state={state}

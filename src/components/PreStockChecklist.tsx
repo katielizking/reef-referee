@@ -119,6 +119,18 @@ export function buildChecklist(scorecard: Scorecard, state: TankState): Checklis
     });
   }
 
+  // The score assumes a cycled, filtered tank, so a plan with no filter must not read as
+  // "All clear". This is a checklist prompt only; it does not change the score.
+  if (state.species.length > 0 && !state.filter && (state.extra_filters ?? []).length === 0) {
+    items.push({
+      id: "filter-not-chosen",
+      severity: "worth-look",
+      title: "No filter chosen yet",
+      why: "Without a filter we can't tell whether the tank can cope with the waste.",
+      fix: "Choose your filter, then let its media mature before adding fish.",
+    });
+  }
+
   if (
     state.filter &&
     state.filter.rated_litres < (state.length_cm * state.width_cm * state.height_cm) / 1000

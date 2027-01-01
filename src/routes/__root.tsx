@@ -213,7 +213,7 @@ function SiteHeader() {
     <header className="app-header sticky top-0 z-30 border-b border-foreground/10 bg-background/90 backdrop-blur-md">
       <div className="app-header-inner mx-auto flex min-h-16 w-full max-w-[1440px] items-center justify-between gap-4 px-[clamp(24px,5.8vw,88px)] pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <Link to="/" aria-label="FishTankr home" className="rounded-lg">
-          <BrandLogo size={30} />
+          <BrandLogo size={30} decorative />
         </Link>
         <div className="hidden items-center gap-2 xl:flex">
           <nav aria-label="Primary" className="app-nav flex items-center gap-1 text-sm">
