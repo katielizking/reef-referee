@@ -728,6 +728,7 @@ export type Database = {
           long_finned: boolean
           min_group_size: number
           min_tank_litres: number
+          min_tank_length_cm: number | null
           native_habitat_type: string
           native_ph_max: number
           native_ph_min: number
@@ -762,6 +763,7 @@ export type Database = {
           long_finned?: boolean
           min_group_size?: number
           min_tank_litres: number
+          min_tank_length_cm?: number | null
           native_habitat_type: string
           native_ph_max: number
           native_ph_min: number
@@ -795,6 +797,7 @@ export type Database = {
           long_finned?: boolean
           min_group_size?: number
           min_tank_litres?: number
+          min_tank_length_cm?: number | null
           native_habitat_type?: string
           native_ph_max?: number
           native_ph_min?: number

@@ -839,8 +839,16 @@ function scoreBioload(state: TankState): Scorecard["bioload"] {
 // ============== 4. SPACE ==============
 
 /** Swimming length a species wants: six body lengths for active swimmers, four otherwise. */
-export function requiredSwimLengthCm(sp: Pick<Species, "adult_size_cm" | "active">): number {
-  return sp.adult_size_cm * (sp.active ? 6 : 4);
+/**
+ * Tank length a species needs: the published tank base length where a care
+ * source gives one, and never less than 4 times the adult size (6 for active
+ * swimmers).
+ */
+export function requiredSwimLengthCm(
+  sp: Pick<Species, "adult_size_cm" | "active" | "min_tank_length_cm">,
+): number {
+  const rule = sp.adult_size_cm * (sp.active ? 6 : 4);
+  return Math.max(rule, sp.min_tank_length_cm ?? 0);
 }
 
 function scoreSpace(state: TankState): SubScore {

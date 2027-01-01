@@ -387,7 +387,9 @@ function CareRequirements({ s }: { s: Species }) {
       ? `At least ${s.min_group_size}. Smaller groups leave ${s.common_name} stressed and more likely to hide or nip.`
       : s.temperament === "aggressive"
         ? `Keep one on its own.`
-        : "Can be kept singly.";
+        : s.temperament === "semi-aggressive" && !s.is_schooling
+          ? "Keep one, or a group of at least 4 so no single fish takes all the aggression."
+          : "Can be kept singly.";
   const rows: Array<{ icon: typeof Ruler; label: string; value: string }> = [
     { icon: Droplet, label: "Minimum tank", value: formatVolume(s.min_tank_litres, units) },
     {

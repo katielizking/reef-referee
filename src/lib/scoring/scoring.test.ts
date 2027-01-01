@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   HIGH_SEVERITY_CAP,
   isWaterTestCurrent,
+  requiredSwimLengthCm,
   scoreTank,
   WATER_TEST_MAX_AGE_DAYS,
   WEIGHTS,
@@ -478,5 +479,26 @@ describe("scoreTank", () => {
       expect(nip(withFast)?.severity).toBe("medium");
       expect(withSlow.overall!).toBeLessThanOrEqual(HIGH_SEVERITY_CAP);
     });
+  });
+});
+
+describe("tank length", () => {
+  const ember = { adult_size_cm: 2.5, active: true, min_tank_length_cm: 45 };
+  it("uses the published tank base length when a source gives one", () => {
+    expect(requiredSwimLengthCm(ember)).toBe(45);
+  });
+  it("falls back to the adult size rule when no length is recorded", () => {
+    expect(requiredSwimLengthCm({ adult_size_cm: 5, active: true })).toBe(30);
+    const calm = { adult_size_cm: 5, active: false, min_tank_length_cm: null };
+    expect(requiredSwimLengthCm(calm)).toBe(20);
+  });
+  it("never goes below the adult size rule", () => {
+    const big = { adult_size_cm: 20, active: true, min_tank_length_cm: 90 };
+    expect(requiredSwimLengthCm(big)).toBe(120);
+  });
+  it("flags a tank shorter than the published length", () => {
+    const fish = species({ id: "ember", common_name: "Ember tetra", ...ember });
+    const s = scoreTank(tank({ length_cm: 40, species: [{ species: fish, quantity: 10 }] }));
+    expect((s.space.issues ?? []).some((i) => i.code === "tank-too-short")).toBe(true);
   });
 });
