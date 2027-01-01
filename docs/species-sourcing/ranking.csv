@@ -1,0 +1,218 @@
+rank,slug,score,list_weight,au_shops_listing,on_tank_idea_pages,in_top_150,sourcing_status,lists,shops
+1,betta,14,9,3,yes,yes,batch 1,A1 A2 A4 A5 A6 A7 A8 A9 A10,B1 B2 B4
+2,guppy,12,8,4,,yes,batch 2,A1 A2 A5 A6 A7 A8 A9 A10,B1 B2 B3 B4
+3,neon-tetra,11.5,5.5,4,yes,yes,batch 2,A1 A2 A4 A7 A8 A9,B1 B2 B3 B4
+4,angelfish,11,7,4,,yes,batch 1,A1 A2 A4 A5 A8 A9 A10,B1 B2 B3 B4
+5,cherry-barb,9.5,4.5,3,yes,yes,batch 1,A1 A2 A4 A7 A9,B1 B2 B3
+6,zebra-danio,9,5,4,,yes,batch 2,A1 A2 A7 A8 A9,B1 B2 B3 B4
+7,kuhli-loach,9,4,3,yes,yes,held for manual check,A1 A4 A7 A9,B1 B2 B3
+8,tiger-barb,8.5,5.5,3,,yes,batch 2,A1 A4 A7 A8 A9 A10,B1 B2 B3
+9,platy,8,5,3,,yes,batch 2,A1 A2 A4 A8 A9,B1 B2 B4
+10,swordtail,8,5,3,,yes,batch 2,A1 A2 A6 A8 A9,B1 B2 B4
+11,bristlenose-pleco,7.5,3.5,4,,yes,batch 2,A1 A2 A5 A7 A8,B1 B2 B3 B4
+12,common-molly,7.5,3.5,4,,yes,batch 1,A1 A2 A7 A8 A9 A10,B1 B2 B3 B4
+13,pearl-gourami,7,4,3,,yes,batch 2,A1 A2 A8 A9,B1 B2 B3
+14,harlequin-rasbora,7,2,3,yes,yes,batch 2,A1 A4,B1 B2 B3
+15,white-cloud-mountain-minnow,7,2,3,yes,yes,batch 2,A1 A7,B1 B2 B3
+16,bronze-corydoras,6.5,3.5,3,,yes,batch 1,A1 A2 A4 A7 A9,B1 B2 B3
+17,cardinal-tetra,6.5,3.5,3,,yes,batch 1,A4 A7 A8 A9,B1 B3 B4
+18,oscar,6,4,2,,yes,batch 2,A2 A5 A8 A10,B1 B4
+19,discus,6,3,3,,yes,batch 2,A1 A2 A5,B1 B2 B3
+20,honey-gourami,6,1,3,yes,yes,batch 2,A9,B1 B2 B3
+21,glass-catfish,5.5,2.5,3,,yes,batch 2,A1 A7 A8,B2 B3 B4
+22,pygmy-corydoras,5.5,2.5,3,,yes,batch 2,A1 A2 A7 A9,B1 B2 B3
+23,rosy-barb,5.5,2.5,3,,yes,batch 2,A1 A7 A8,B1 B2 B3
+24,black-skirt-tetra,5.5,2.5,3,,yes,batch 1,A1 A7 A9,B1 B2 B3
+25,emerald-catfish,5.5,2.5,3,,yes,batch 2,A1 A2 A4 A7,B1 B2 B3
+26,black-neon-tetra,5.5,1.5,4,,yes,batch 1,A4 A7,B1 B2 B3 B4
+27,congo-tetra,5.5,1.5,4,,yes,batch 1,A4 A7,B1 B2 B3 B4
+28,rummynose-tetra,5.5,1.5,4,,yes,batch 2,A1 A7,B1 B2 B3 B4
+29,silver-dollar,5,3,2,,yes,batch 2,A1 A5 A8,B1 B3
+30,clown-loach,5,2,3,,yes,batch 1,A1 A9,B1 B2 B3
+31,dwarf-gourami,5,2,3,,yes,batch 2,A1 A9,B1 B2 B3
+32,rainbow-shark,5,2,3,,yes,batch 2,A1 A8,B1 B2 B3
+33,panda-corydoras,4.5,3.5,1,,yes,batch 2,A1 A2 A4 A7 A9,B3
+34,peppered-corydoras,4.5,2.5,2,,yes,batch 2,A1 A2 A7 A9,B1 B3
+35,sailfin-molly,4.5,2.5,2,,yes,batch 2,A2 A7 A8 A9 A10,B1 B2
+36,emperor-tetra,4.5,1.5,3,,yes,batch 2,A1 A7,B1 B2 B3
+37,julii-cory,4.5,1.5,3,,yes,batch 2,A1 A2 A7,B1 B2 B3
+38,glowlight-tetra,4.5,1.5,3,,yes,batch 2,A7 A8,B1 B3 B4
+39,lemon-tetra,4.5,0.5,4,,yes,batch 2,A7,B1 B2 B3 B4
+40,serpae-tetra,4.5,0.5,4,,yes,batch 2,A7,B1 B2 B3 B4
+41,sparkling-gourami,4,2,2,,yes,batch 2,A1 A9,B1 B3
+42,german-blue-ram,4,1,3,,yes,batch 2,A1,B1 B2 B3
+43,redtail-black-shark,4,1,3,,yes,batch 2,A1,B1 B2 B3
+44,siamese-algae-eater,4,1,3,,yes,held for manual check,A1,B1 B2 B3
+45,yoyo-loach,4,1,3,,yes,held for manual check,A9,B1 B2 B3
+46,celestial-pearl-danio,4,1,3,,yes,batch 1,A1,B1 B2 B3
+47,red-rainbowfish,4.0,1.0,3,,yes,batch 2,A2 A6,B1 B2 B3
+48,threadfin-rainbowfish,4.0,1.0,3,,yes,batch 2,A2 A6,B1 B2 B3
+49,murray-river-rainbowfish,4.0,1.0,3,,yes,batch 2,A2 A6,B1 B3 B4
+50,pea-puffer,4,1,1,yes,yes,batch 2,A1,B1
+51,yellow-lab-cichlid,4.0,1.0,3,,yes,batch 2,A1 A10,B1 B3 B4
+52,ember-tetra,3.5,1.5,2,,yes,batch 2,A7 A9,B2 B3
+53,sterba-s-corydoras,3.5,1.5,2,,yes,batch 2,A1 A2 A7,B2 B3
+54,bleeding-heart-tetra,3.5,1.5,2,,yes,batch 2,A7 A8,B2 B3
+55,black-ruby-barb,3.5,0.5,3,,yes,batch 2,A7,B1 B2 B3
+56,flame-tetra,3.5,0.5,3,,yes,batch 2,A7,B2 B3 B4
+57,royal-whiptail-catfish,3.5,0.5,3,,yes,held for manual check,A7,B1 B2 B3
+58,frontosa,3.5,0.5,3,,yes,batch 2,A1,B1 B3 B4
+59,peacock-cichlid,3.5,0.5,3,,yes,batch 2,A1,B1 B3 B4
+60,endlers-livebearer,3,2,1,,yes,batch 2,A1 A9,B2
+61,bolivian-ram,3,2,1,,yes,batch 1,A1 A4,B3
+62,auratus-cichlid,3.0,1.0,2,,yes,batch 1,A1 A10,B1 B3
+63,black-ghost-knifefish,3,1,2,,yes,batch 1,A1,B1 B3
+64,dwarf-spotted-danio,3,1,2,,yes,batch 2,A9,B2 B3
+65,kribensis,3,1,2,,yes,batch 2,A1,B1 B3
+66,bala-shark,3,1,2,,yes,batch 1,A1,B1 B3
+67,banded-rainbowfish,3.0,1.0,2,,yes,batch 1,A2 A6,B1 B3
+68,celebes-rainbowfish,3.0,1.0,2,,yes,batch 1,A2 A6,B2 B3
+69,crimson-spotted-rainbowfish,3.0,1.0,2,,yes,held for manual check,A2 A6,B1 B3
+70,eastern-rainbowfish,3.0,1.0,2,,yes,batch 2,A2 A6,B1 B3
+71,kenyi-cichlid,3.0,1.0,2,,yes,batch 2,A1 A10,B1 B3
+72,kissing-gourami,3,1,2,,yes,batch 2,A1,B2 B3
+73,madagascar-rainbowfish,3.0,1.0,2,,yes,held for manual check,A2 A6,B1 B3
+74,paradise-fish,3,1,2,,yes,batch 2,A1,B1 B3
+75,peacock-gudgeon,3,1,2,,yes,batch 2,A1,B2 B3
+76,red-zebra-cichlid,3.0,1.0,2,,yes,batch 2,A1 A10,B1 B3
+77,japanese-medaka,3,0,3,,yes,batch 2,,B1 B2 B3
+78,spotted-blue-eye,3,0,3,,yes,batch 2,,B1 B2 B3
+79,black-kuhli-loach,3,0,3,,yes,batch 2,,B1 B2 B3
+80,dwarf-chain-loach,3,0,3,,yes,batch 2,,B1 B2 B3
+81,glowlight-rasbora,3,0,3,,yes,batch 2,,B1 B2 B3
+82,pacific-blue-eye,3,0,3,,yes,batch 2,,B1 B2 B3
+83,three-spot-gourami,3,0,3,,yes,batch 2,,B1 B2 B3
+84,umbrella-cichlid,3,0,3,,yes,batch 2,,B1 B2 B3
+85,yucatan-sailfin-molly,2.5,2.5,0,,yes,batch 2,A2 A7 A8 A9 A10,
+86,bloodfin-tetra,2.5,1.5,1,,yes,batch 1,A7 A8,B4
+87,elegant-cory,2.5,1.5,1,,yes,batch 2,A1 A2 A7,B3
+88,otocinclus,2.5,1.5,1,,yes,held for manual check,A1 A7,B3
+89,schwartz-s-cory,2.5,1.5,1,,yes,batch 2,A1 A2 A7,B3
+90,black-phantom-tetra,2.5,0.5,2,,yes,batch 2,A7,B1 B3
+91,head-and-taillight-tetra,2.5,0.5,2,,yes,batch 2,A7,B2 B3
+92,penguin-tetra,2.5,0.5,2,,yes,batch 2,A7,B1 B3
+93,silver-tip-tetra,2.5,0.5,2,,yes,batch 2,A7,B2 B3
+94,blunthead-cichlid,2.5,0.5,2,,yes,batch 2,A1,B1 B3
+95,checkered-barb,2.5,0.5,2,,yes,batch 2,A7,B2 B3
+96,lemon-cichlid,2.5,0.5,2,,yes,batch 2,A1,B1 B3
+97,malawi-blue-dolphin,2.5,0.5,2,,yes,batch 2,A1,B1 B3
+98,pictus-catfish,2.5,0.5,2,,yes,batch 2,A7,B3 B4
+99,upside-down-catfish,2.5,0.5,2,,yes,batch 2,A7,B1 B3
+100,yellow-tailed-congo-tetra,2.5,0.5,2,,yes,batch 2,A7,B2 B3
+101,black-banded-rainbowfish,2.0,1.0,1,,yes,held for manual check,A2 A6,B3
+102,blackline-rasbora,2,1,1,,yes,batch 2,A1,B3
+103,elephant-nose,2,1,1,,yes,batch 2,A1,B3
+104,mcculloch-s-rainbowfish,2.0,1.0,1,,yes,batch 2,A2 A6,B3
+105,pearl-danio,2,1,1,,yes,batch 2,A9,B3
+106,scissortail-rasbora,2,1,1,,yes,batch 2,A4,B3
+107,western-rainbowfish,2.0,1.0,1,,yes,batch 2,A2 A6,B3
+108,blue-acara,2,0,2,,yes,batch 2,,B1 B3
+109,firetail-gudgeon,2,0,2,,yes,held for manual check,,B1 B3
+110,african-butterflyfish,2,0,2,,yes,batch 1,,B1 B3
+111,bumblebee-goby,2,0,2,,yes,batch 1,,B1 B3
+112,chili-rasbora,2,0,0,yes,yes,batch 1,,
+113,cockatoo-cichlid,2,0,2,,yes,batch 1,,B1 B2
+114,dwarf-rasbora,2,0,2,,yes,batch 2,,B1 B3
+115,empire-gudgeon,2,0,2,,yes,batch 2,,B1 B3
+116,hongsloi-dwarf-cichlid,2,0,2,,yes,batch 2,,B2 B3
+117,licorice-gourami,2,0,2,,yes,batch 2,,B2 B3
+118,macmaster-s-dwarf-cichlid,2,0,2,,yes,batch 2,,B1 B2
+119,southern-pygmy-perch,2,0,2,,yes,held for manual check,,B1 B3
+120,spiny-eel,2,0,2,,yes,held for manual check,,B1 B3
+121,threestripe-dwarf-cichlid,2,0,2,,yes,batch 2,,B2 B3
+122,wrestling-halfbeak,2,0,2,,yes,batch 2,,B2 B3
+123,salt-and-pepper-cory,1.5,1.5,0,,yes,batch 2,A1 A2 A7,
+124,arulius-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+125,clown-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+126,cochu-s-blue-tetra,1.5,0.5,1,,yes,held for manual check,A7,B3
+127,cuckoo-catfish,1.5,0.5,1,,yes,batch 1,A7,B3
+128,five-banded-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+129,flagtail-catfish,1.5,0.5,1,,yes,batch 2,A7,B3
+130,glass-bloodfin-tetra,1.5,0.5,1,,yes,batch 2,A7,B3
+131,gold-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+132,long-finned-tetra,1.5,0.5,1,,yes,batch 2,A7,B3
+133,lyretail-killifish,1.5,0.5,1,,yes,batch 2,A2,B3
+134,marbled-hatchetfish,1.5,0.5,1,,yes,batch 2,A8,B3
+135,melon-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+136,princess-of-burundi,1.5,0.5,1,,yes,batch 2,A1,B3
+137,pristella-tetra,1.5,0.5,1,,yes,batch 2,A7,B3
+138,red-chin-panchax,1.5,0.5,1,,yes,batch 2,A2,B3
+139,rusty-cichlid,1.5,0.5,1,,yes,batch 2,A1,B1
+140,silver-hatchetfish,1.5,0.5,1,,yes,batch 2,A8,B3
+141,six-barred-panchax,1.5,0.5,1,,yes,batch 2,A2,B3
+142,spanner-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+143,splash-tetra,1.5,0.5,1,,yes,batch 2,A7,B3
+144,striped-glass-catfish,1.5,0.5,1,,yes,batch 2,A7,B1
+145,striped-kribensis,1.5,0.5,1,,yes,batch 2,A1,B3
+146,sulphur-headed-hap,1.5,0.5,1,,yes,batch 2,A1,B1
+147,ticto-barb,1.5,0.5,1,,yes,batch 2,A7,B3
+148,twig-catfish,1.5,0.5,1,,yes,held for manual check,A7,B3
+149,two-stripe-killifish,1.5,0.5,1,,yes,batch 2,A2,B3
+150,australian-rainbowfish,1.0,1.0,0,,yes,batch 2,A2 A6,
+151,bulolo-rainbowfish,1.0,1.0,0,,,,A2 A6,
+152,cairns-rainbowfish,1.0,1.0,0,,,,A2 A6,
+153,highland-rainbowfish,1.0,1.0,0,,,,A2 A6,
+154,kabia-rainbowfish,1.0,1.0,0,,,,A2 A6,
+155,leggett-s-rainbowfish,1.0,1.0,0,,,,A2 A6,
+156,lorentz-s-rainbowfish,1.0,1.0,0,,,,A2 A6,
+157,mamberamo-rainbowfish,1.0,1.0,0,,,,A2 A6,
+158,agassiz-s-dwarf-cichlid,1,0,1,,,,,B2
+159,banded-leporinus,1,0,1,,,,,B3
+160,chocolate-gourami,1,0,1,,,,,B2
+161,croaking-gourami,1,0,1,,,,,B3
+162,desert-goby,1,0,1,,,,,B3
+163,eyespot-rasbora,1,0,1,,,,,B3
+164,giant-danio,1,0,1,,,,,B3
+165,golden-dwarf-cichlid,1,0,1,,,,,B3
+166,honey-blue-eye,1,0,1,,,,,B1
+167,moonlight-gourami,1,0,1,,,,,B2
+168,panduro-s-dwarf-cichlid,1,0,1,,,,,B3
+169,purple-spotted-gudgeon,1,0,1,,,,,B3
+170,three-lined-pencilfish,1,0,1,,,,,B3
+171,african-red-eyed-tetra,0.5,0.5,0,,,,A7,
+172,blue-fin-paracyprichromis,0.5,0.5,0,,,,A1,
+173,blue-tetra,0.5,0.5,0,,,,A7,
+174,brown-julie,0.5,0.5,0,,,,A1,
+175,bucktooth-tetra,0.5,0.5,0,,,,A7,
+176,cuming-s-barb,0.5,0.5,0,,,,A7,
+177,dawn-tetra,0.5,0.5,0,,,,A7,
+178,dwarf-tiger-barb,0.5,0.5,0,,,,A7,
+179,emperor-peacock-cichlid,0.5,0.5,0,,,,A1,
+180,false-rummy-nose-tetra,0.5,0.5,0,,,,A7,
+181,filament-barb,0.5,0.5,0,,,,A7,
+182,firehead-tetra,0.5,0.5,0,,,,A7,
+183,golden-julie,0.5,0.5,0,,,,A1,
+184,indian-glass-barb,0.5,0.5,0,,,,A7,
+185,ocellated-kribensis,0.5,0.5,0,,,,A1,
+186,purple-emperor-tetra,0.5,0.5,0,,,,A7,
+187,sardine-cichlid,0.5,0.5,0,,,,A1,
+188,sawbwa-barb,0.5,0.5,0,,,,A7,
+189,striped-goby-cichlid,0.5,0.5,0,,,,A1,
+190,walking-catfish,0.5,0.5,0,,,,A7,
+191,alligator-gar,0,0,0,,,,,
+192,banded-archerfish,0,0,0,,,,,
+193,bengal-danio,0,0,0,,,,,
+194,blue-danio,0,0,0,,,,,
+195,channoides-betta,0,0,0,,,,,
+196,chinese-algae-eater,0,0,0,,,,,
+197,delicate-blue-eye,0,0,0,,,,,
+198,dwarf-flag-cichlid,0,0,0,,,,,
+199,fahaka-puffer,0,0,0,,,,,
+200,fly-specked-hardyhead,0,0,0,,,,,
+201,flying-fox,0,0,0,,,,,
+202,giant-snakehead,0,0,0,,,,,
+203,gold-ring-danio,0,0,0,,,,,
+204,greater-scissortail-rasbora,0,0,0,,,,,
+205,keyhole-cichlid,0,0,0,,,,,
+206,knife-livebearer,0,0,0,,,,,
+207,least-rasbora,0,0,0,,,,,
+208,lyretail-checkerboard-cichlid,0,0,0,,,,,
+209,marbled-headstander,0,0,0,,,,,
+210,nicaragua-cichlid,0,0,0,,,,,
+211,ocellate-river-stingray,0,0,0,,,,,
+212,panda-dwarf-cichlid,0,0,0,,,,,
+213,peaceful-betta,0,0,0,,,,,
+214,red-bellied-piranha,0,0,0,,,,,
+215,redbreast-acara,0,0,0,,,,,
+216,western-carp-gudgeon,0,0,0,,,,,
+217,xingu-river-stingray,0,0,0,,,,,
