@@ -49,6 +49,7 @@ export type Database = {
           verified_at: string | null
           website: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           affiliate_url?: string | null
@@ -136,6 +137,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_name?: string | null
           body_markdown: string
@@ -175,6 +177,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           user_id: string
@@ -189,6 +192,7 @@ export type Database = {
         Row: {
           email: string
         }
+        ComputedFields: never
         Insert: {
           email: string
         }
@@ -202,6 +206,7 @@ export type Database = {
           created_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           user_id: string
@@ -223,6 +228,7 @@ export type Database = {
           post_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body: string
@@ -289,6 +295,7 @@ export type Database = {
           status: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           body?: string
@@ -333,6 +340,7 @@ export type Database = {
           handle: string
           id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           handle: string
@@ -355,6 +363,7 @@ export type Database = {
           reporter_id: string
           resolved: boolean
         }
+        ComputedFields: never
         Insert: {
           comment_id?: string | null
           created_at?: string
@@ -402,6 +411,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           post_id: string
           user_id: string
@@ -433,6 +443,7 @@ export type Database = {
           user_id: string
           value: number
         }
+        ComputedFields: never
         Insert: {
           post_id: string
           user_id: string
@@ -468,6 +479,7 @@ export type Database = {
           message: string
           topic: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -491,6 +503,7 @@ export type Database = {
           rated_litres: number
           turnover_lph: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           name: string
@@ -512,6 +525,7 @@ export type Database = {
           name: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           biotope_region: string
           id?: string
@@ -555,6 +569,7 @@ export type Database = {
           scientific_name: string
           temperament: string
         }
+        ComputedFields: never
         Insert: {
           adult_size_cm: number
           algae_role?: string | null
@@ -621,6 +636,7 @@ export type Database = {
           light_need: string
           scientific_name: string
         }
+        ComputedFields: never
         Insert: {
           biotope_region: string
           common_name: string
@@ -644,6 +660,7 @@ export type Database = {
           issue_codes: string[]
           verdict: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -665,6 +682,7 @@ export type Database = {
           id: number
           shop_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           destination: string
@@ -720,6 +738,7 @@ export type Database = {
           swim_zone: string
           temperament: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           adult_size_cm: number
@@ -793,6 +812,7 @@ export type Database = {
           id: number
           note: string | null
         }
+        ComputedFields: never
         Insert: {
           common_name: string
           created_at?: string
@@ -815,6 +835,7 @@ export type Database = {
           position: number
           tank_id: string
         }
+        ComputedFields: never
         Insert: {
           biological_media_level?: string
           filter_id: string
@@ -852,6 +873,7 @@ export type Database = {
           quantity: number
           tank_id: string
         }
+        ComputedFields: never
         Insert: {
           hardscape_id: string
           quantity?: number
@@ -885,6 +907,7 @@ export type Database = {
           quantity: number
           tank_id: string
         }
+        ComputedFields: never
         Insert: {
           invertebrate_id: string
           quantity?: number
@@ -918,6 +941,7 @@ export type Database = {
           quantity: number
           tank_id: string
         }
+        ComputedFields: never
         Insert: {
           plant_id: string
           quantity?: number
@@ -951,6 +975,7 @@ export type Database = {
           species_id: string
           tank_id: string
         }
+        ComputedFields: never
         Insert: {
           quantity: number
           species_id: string
@@ -1010,6 +1035,7 @@ export type Database = {
           water_tested_on: string | null
           width_cm: number
         }
+        ComputedFields: never
         Insert: {
           ammonia_mg_l?: number | null
           biological_media_level?: string | null
@@ -1098,6 +1124,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           biological_media_level?: string
           created_at?: string
@@ -1136,6 +1163,7 @@ export type Database = {
           email: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -1162,6 +1190,7 @@ export type Database = {
           tested_on: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ammonia_mg_l?: number | null
           created_at?: string
@@ -1216,6 +1245,7 @@ export type Database = {
           status: string | null
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           body?: string | null
@@ -1262,9 +1292,15 @@ export type Database = {
         Args: { p_guest_id: string; p_member_id: string }
         Returns: Json
       }
-      community_can_upload: { Args: never; Returns: boolean }
-      community_is_moderator: { Args: never; Returns: boolean }
-      community_is_ready: { Args: never; Returns: boolean }
+      community_can_upload: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      community_is_moderator: {
+        Args: Record<PropertyKey, never>
+        Returns: boolean
+      }
+      community_is_ready: { Args: Record<PropertyKey, never>; Returns: boolean }
       community_write: {
         Args: { action: string; payload?: Json }
         Returns: string
