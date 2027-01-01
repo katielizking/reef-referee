@@ -499,6 +499,6 @@ describe("tank length", () => {
   it("flags a tank shorter than the published length", () => {
     const fish = species({ id: "ember", common_name: "Ember tetra", ...ember });
     const s = scoreTank(tank({ length_cm: 40, species: [{ species: fish, quantity: 10 }] }));
-    expect(s.space.issues.some((i) => i.code === "tank-too-short")).toBe(true);
+    expect((s.space.issues ?? []).some((i) => i.code === "tank-too-short")).toBe(true);
   });
 });
