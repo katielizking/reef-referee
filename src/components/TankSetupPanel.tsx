@@ -21,6 +21,7 @@ import { BIOTOPE_LABEL, SUBSTRATE_LABEL, TANK_SHAPE_LABEL } from "@/lib/types";
 import { waterLitres } from "@/lib/tank-shape";
 import { displayLength, formatVolume, lengthLabel, lengthToCm, useUnitSystem } from "@/lib/units";
 import { submitSpeciesRequest } from "@/lib/requests";
+import { useNoMatchSearchLog } from "@/lib/search-log";
 import { useOutsideClick } from "@/hooks/useOutsideClick";
 import { confirmValues, isExample } from "@/lib/example-values";
 import { searchableNames } from "@/lib/species-names";
@@ -739,6 +740,7 @@ export function SpeciesAdder({
     if (!term) return species.slice(0, 8);
     return species.filter((s) => searchableNames(s).some((n) => n.includes(term))).slice(0, 12);
   }, [q, species]);
+  useNoMatchSearchLog(q, results.length > 0, "calculator");
 
   function add(sp: Species) {
     const adapted = adaptWaterToFirstSpecies(state, sp);

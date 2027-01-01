@@ -1,4 +1,5 @@
 let initialization: Promise<void> | undefined;
+let client: { capture: (event: string, properties?: Record<string, unknown>) => void } | undefined;
 
 /** Browser-only, optional analytics. Never hold up rendering or anonymous sign-in. */
 export function initializePostHog(): Promise<void> {
@@ -47,6 +48,7 @@ export function initializePostHog(): Promise<void> {
           return event;
         },
       });
+      client = posthog;
     })
     .catch(() => {
       // Analytics failures must not prevent people from using the planner.
@@ -54,4 +56,16 @@ export function initializePostHog(): Promise<void> {
     });
 
   return initialization;
+}
+
+/**
+ * Record a product event. Does nothing when analytics is off or still loading, and
+ * never throws: an analytics failure must not interrupt the planner.
+ */
+export function captureEvent(event: string, properties: Record<string, string | number | boolean>) {
+  try {
+    client?.capture(event, properties);
+  } catch {
+    // Ignore. Analytics is optional.
+  }
 }

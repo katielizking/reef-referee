@@ -7,6 +7,7 @@ import { speciesListQuery } from "@/lib/data";
 import { SpeciesPortrait } from "@/components/SpeciesPortrait";
 import { useTankDraft } from "@/components/TankDraftProvider";
 import { alsoKnownAs, searchableNames } from "@/lib/species-names";
+import { useNoMatchSearchLog } from "@/lib/search-log";
 import { speciesParam } from "@/lib/species-url";
 import {
   BIOTOPE_LABEL,
@@ -126,6 +127,14 @@ function SpeciesIndex() {
       return true;
     });
   }, [data, q, filters, region, temperament, size]);
+
+  // Filters can hide a fish the library has, so only a name with no match at all counts.
+  const nameMatches = useMemo(() => {
+    const term = q.trim().toLowerCase();
+    if (!data || !term) return true;
+    return data.some((s) => searchableNames(s).some((n) => n.includes(term)));
+  }, [data, q]);
+  useNoMatchSearchLog(q, nameMatches, "species-library");
 
   const fits = useMemo(() => {
     const map = new Map<string, PlanFit>();
