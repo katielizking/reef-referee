@@ -38,6 +38,8 @@ export interface Species {
   common_name: string;
   scientific_name: string;
   min_tank_litres: number;
+  /** Published tank base length in cm, where a care source gives one. */
+  min_tank_length_cm?: number | null;
   adult_size_cm: number;
   bioload_factor: number;
   swim_zone: SwimZone;

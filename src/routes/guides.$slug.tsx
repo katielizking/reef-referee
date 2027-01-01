@@ -245,7 +245,7 @@ const guides: Record<string, Guide> = {
         <section id="tank">
           <h2>Tank size and shape</h2>
           <p>
-            Our catalogue minimum is 20 litres, with at least 24 cm of swimming length. That is a
+            Our catalogue minimum is 20 litres, with at least 45 cm of tank length. That is a
             floor, not a target. Our{" "}
             <Link to="/tank-ideas/$slug" params={{ slug: "betta-shaded-garden" }}>
               betta&apos;s shaded garden
