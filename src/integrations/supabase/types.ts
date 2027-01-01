@@ -735,6 +735,7 @@ export type Database = {
           native_temp_min_c: number
           predatory: boolean
           scientific_name: string
+          slug: string
           swim_zone: string
           temperament: string
         }
@@ -768,6 +769,7 @@ export type Database = {
           native_temp_min_c: number
           predatory?: boolean
           scientific_name: string
+          slug: string
           swim_zone: string
           temperament: string
         }
@@ -800,6 +802,7 @@ export type Database = {
           native_temp_min_c?: number
           predatory?: boolean
           scientific_name?: string
+          slug?: string
           swim_zone?: string
           temperament?: string
         }
@@ -1319,6 +1322,7 @@ export type Database = {
         Args: { p_destination: string; p_shop_id: string }
         Returns: undefined
       }
+      species_slugify: { Args: { value: string }; Returns: string }
       submit_contact_request: {
         Args: { p_email: string; p_message: string; p_topic: string }
         Returns: undefined

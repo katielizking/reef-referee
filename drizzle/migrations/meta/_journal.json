@@ -64,6 +64,13 @@
       "when": 1798797088963,
       "tag": "0008_scope_community_profiles_read",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798799786026,
+      "tag": "0009_apply_species_slugs",
+      "breakpoints": true
     }
   ]
 }
