@@ -1,4 +1,4 @@
-import { Link, useSearch } from "@tanstack/react-router";
+import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   ChevronDown,
@@ -53,6 +53,9 @@ import {
   useInvertebrates,
 } from "@/lib/data";
 
+import { useAccount } from "@/lib/account";
+import { useCreateTank, useTrackedTanks } from "@/lib/tracker";
+import { waterLitres } from "@/lib/tank-shape";
 import { useTankDraft } from "./TankDraftProvider";
 import { WorkInProgressBanner } from "./WorkInProgressBanner";
 const VisualiserCanvas = lazy(() => import("./VisualiserCanvas"));
@@ -298,6 +301,11 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
     return () => clearTimeout(t);
   }, [state, history]);
 
+  const account = useAccount();
+  const navigate = useNavigate();
+  const trackedTanks = useTrackedTanks();
+  const createTracked = useCreateTank();
+
   async function doSave(share: boolean) {
     try {
       setSaving(true);
@@ -308,6 +316,11 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
         const url = `${window.location.origin}/t/${row.share_slug}`;
         await navigator.clipboard.writeText(url).catch(() => {});
         toast.success("Share link copied", { description: url });
+      } else if (account.ready && !account.isSignedIn) {
+        toast.success("Tank saved", {
+          description: "Keep this plan on any device with a free account.",
+          action: { label: "Create account", onClick: () => void navigate({ to: "/auth" }) },
+        });
       } else {
         toast.success("Tank saved");
       }
@@ -319,6 +332,40 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
     } finally {
       setSaving(false);
     }
+  }
+
+  function startCyclingLog() {
+    const name = (state.name.trim() || "My tank").slice(0, 120);
+    const existing = trackedTanks.data?.find(
+      (t) => t.name.trim().toLowerCase() === name.toLowerCase(),
+    );
+    if (existing) {
+      void navigate({ to: "/tracker/$id", params: { id: existing.id } });
+      return;
+    }
+    const litres = Math.round(waterLitres(state));
+    createTracked.mutate(
+      {
+        name,
+        litres: litres > 0 ? litres : null,
+        tank_age_weeks: null,
+        cycle_status: "not_started",
+        cycle_method: "unknown",
+        filter_maturity: "new",
+        biological_media_level: "standard",
+        seeded_media: false,
+      },
+      {
+        onSuccess: (tank) => {
+          toast.success(`${name} added to your tank tracker`);
+          void navigate({ to: "/tracker/$id", params: { id: tank.id } });
+        },
+        onError: (error) =>
+          toast.error("Couldn't start a cycling log", {
+            description: error instanceof Error ? error.message : "Try again in a moment.",
+          }),
+      },
+    );
   }
 
   function handleSave(share = false) {
@@ -631,6 +678,24 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                     <Link to="/visualiser" search={linkSearch} className="planner-primary">
                       Plan this tank in 3D <span aria-hidden>→</span>
                     </Link>
+                    {state.species.length > 0 && (
+                      <div className="mt-3 rounded-xl border border-rule bg-card p-4">
+                        <p className="text-sm text-muted-foreground">
+                          This score assumes the tank is cycled. Log your water tests to find out
+                          when it is safe to add these fish.
+                        </p>
+                        <button
+                          type="button"
+                          onClick={startCyclingLog}
+                          disabled={createTracked.isPending}
+                          className="mt-3 inline-flex min-h-11 items-center justify-center rounded-xl border border-rule bg-background px-4 text-sm font-semibold text-foreground transition-colors hover:bg-muted disabled:opacity-60"
+                        >
+                          {createTracked.isPending
+                            ? "Starting…"
+                            : "Start a cycling log for this tank"}
+                        </button>
+                      </div>
+                    )}
                     <p className="data-mono text-xs text-muted-foreground">{"\n"}</p>
                   </section>
                 )}

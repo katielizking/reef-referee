@@ -43,14 +43,14 @@ export function LocationPicker({ location, shops }: Props) {
   }, [place?.city, place?.country, place?.region, cities.length, cityKnown, setPlace, place]);
 
   return (
-    <div className="border-4 border-ink bg-paper p-4">
+    <div className="rounded-2xl border border-rule bg-card p-5 shadow-sm">
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <MapPin className="h-4 w-4 shrink-0" aria-hidden />
         <span className="font-semibold text-foreground">Where are you?</span>
         <button
           type="button"
           onClick={askBrowser}
-          className="inline-flex min-h-11 items-center gap-1.5 border-2 border-ink px-3 text-xs font-semibold text-foreground hover:bg-muted"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-rule bg-background px-3 text-xs font-semibold text-foreground transition-colors hover:bg-muted"
         >
           <Crosshair className="h-3.5 w-3.5" aria-hidden />
           {status === "asking" ? "Checking…" : "Use my location"}
@@ -77,7 +77,7 @@ export function LocationPicker({ location, shops }: Props) {
                 e.target.value ? { country: e.target.value, region: null, city: null } : null,
               )
             }
-            className="min-h-11 border-2 border-ink bg-paper px-2 text-sm text-foreground"
+            className="min-h-11 rounded-xl border border-rule bg-background px-2 text-sm text-foreground"
           >
             <option value="">Choose a country</option>
             {countries.map((c) => (
@@ -99,7 +99,7 @@ export function LocationPicker({ location, shops }: Props) {
                   city: null,
                 })
               }
-              className="min-h-11 border-2 border-ink bg-paper px-2 text-sm text-foreground"
+              className="min-h-11 rounded-xl border border-rule bg-background px-2 text-sm text-foreground"
             >
               <option value="">Anywhere in {countryName(place.country)}</option>
               {regions.map((r) => (
@@ -122,7 +122,7 @@ export function LocationPicker({ location, shops }: Props) {
                   city: e.target.value || null,
                 })
               }
-              className="min-h-11 border-2 border-ink bg-paper px-2 text-sm text-foreground"
+              className="min-h-11 rounded-xl border border-rule bg-background px-2 text-sm text-foreground"
             >
               <option value="">
                 {place.region ? `Anywhere in ${place.region}` : "Anywhere in the country"}

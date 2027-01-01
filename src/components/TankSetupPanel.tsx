@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 import { AlertTriangle, Search, Plus, Minus, X, Info, Fish, Sprout } from "lucide-react";
 import { Link } from "@tanstack/react-router";
+import { toast } from "sonner";
 import type {
   BiologicalMediaLevel,
   TankFilterSlot,
@@ -24,6 +25,7 @@ import { useOutsideClick } from "@/hooks/useOutsideClick";
 import { confirmValues, isExample } from "@/lib/example-values";
 import { searchableNames } from "@/lib/species-names";
 import { speciesParam } from "@/lib/species-url";
+import { adaptWaterToFirstSpecies } from "@/lib/defaults";
 
 import {
   Accordion,
@@ -739,6 +741,12 @@ export function SpeciesAdder({
   }, [q, species]);
 
   function add(sp: Species) {
+    const adapted = adaptWaterToFirstSpecies(state, sp);
+    if (adapted.target_ph !== state.target_ph || adapted.target_temp_c !== state.target_temp_c) {
+      toast.info(`Water target set to suit ${sp.common_name}`, {
+        description: `Now pH ${adapted.target_ph} and ${adapted.target_temp_c} °C, the middle of its range. Change it in your water settings if your tank differs.`,
+      });
+    }
     setState((s) => {
       const existing = s.species.find((x) => x.species.id === sp.id);
       if (existing) {
@@ -752,7 +760,7 @@ export function SpeciesAdder({
 
       return {
         ...s,
-
+        ...adaptWaterToFirstSpecies(s, sp),
         species: [...s.species, { species: sp, quantity: sp.is_schooling ? sp.min_group_size : 1 }],
       };
     });

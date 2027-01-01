@@ -64,21 +64,23 @@ function ShopCard({ shop, fish }: { shop: ShopDirectoryEntry; fish: string }) {
   const place = [shop.city, shop.region].filter(Boolean).join(", ");
   const ownership = ownershipStatement(shop);
   return (
-    <article className="border-4 border-ink bg-paper p-4">
+    <article className="rounded-2xl border border-rule bg-card p-5 shadow-sm transition-all hover:border-primary/30 hover:shadow-md">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <Link
           to="/shops/$slug"
           params={{ slug: shop.slug }}
-          className="font-display text-lg font-semibold text-foreground hover:underline"
+          className="font-display text-xl font-semibold text-foreground transition-colors hover:text-primary"
         >
           {shop.name}
         </Link>
-        <span className="font-mono text-xs uppercase tracking-wide text-muted-foreground">
+        <span className="font-mono text-[11px] uppercase tracking-wide text-muted-foreground">
           {place ? `${place}, ` : ""}
           {countryName(shop.country_code)}
         </span>
       </div>
-      {shop.description && <p className="mt-2 text-sm text-muted-foreground">{shop.description}</p>}
+      {shop.description && (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{shop.description}</p>
+      )}
       <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
         <Store className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
         <span>
@@ -92,24 +94,29 @@ function ShopCard({ shop, fish }: { shop: ShopDirectoryEntry; fish: string }) {
         {shop.shipping_note ? `. ${shop.shipping_note}` : ""}
         {shop.delivery_reviewed_on ? ` Checked ${shop.delivery_reviewed_on}.` : ""}
       </p>
-      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+      <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-rule pt-3">
         {shop.specialties.map((sp) => (
-          <span key={sp} className="border border-rule px-2 py-0.5 text-muted-foreground">
+          <span
+            key={sp}
+            className="rounded-md border border-rule bg-muted/50 px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-muted-foreground"
+          >
             {sp}
           </span>
         ))}
-        <SearchLink shop={shop} fish={fish} />
-        {shop.lat && shop.lng && (
-          <a
-            href={`https://www.google.com/maps/search/?api=1&query=${shop.lat},${shop.lng}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => recordShopOutbound(shop.id, "map")}
-            className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
-          >
-            <MapPin className="h-3 w-3" aria-hidden /> Map
-          </a>
-        )}
+        <div className="ms-auto flex items-center gap-4 text-xs">
+          <SearchLink shop={shop} fish={fish} />
+          {shop.lat && shop.lng && (
+            <a
+              href={`https://www.google.com/maps/search/?api=1&query=${shop.lat},${shop.lng}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => recordShopOutbound(shop.id, "map")}
+              className="inline-flex items-center gap-1 font-semibold text-primary hover:underline"
+            >
+              <MapPin className="h-3 w-3" aria-hidden /> Map
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
@@ -158,7 +165,7 @@ function ShopsIndex() {
         paid placements, and nobody pays to be listed.
       </p>
 
-      <div className="mt-6 border-4 border-ink bg-paper p-4">
+      <div className="mt-6 rounded-2xl border border-rule bg-card p-5 shadow-sm">
         <label
           htmlFor="fish-search"
           className="font-mono text-xs font-bold uppercase tracking-wide text-foreground"
@@ -177,7 +184,7 @@ function ShopsIndex() {
                 replace: true,
               })
             }
-            className="min-h-11 flex-1 border-2 border-ink bg-paper px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="min-h-11 flex-1 rounded-xl border border-rule bg-background px-3 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary"
           />
         </div>
         <p className="mt-2 flex items-start gap-1.5 text-xs text-muted-foreground">
@@ -202,7 +209,7 @@ function ShopsIndex() {
             placeholder="Search shop name, suburb or specialty"
             value={text}
             onChange={(e) => setText(e.target.value)}
-            className="min-h-11 w-full border-2 border-ink bg-paper px-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-rule bg-card px-3 text-sm text-foreground shadow-sm transition-colors placeholder:text-muted-foreground focus:border-primary"
           />
         </div>
       )}
@@ -228,13 +235,13 @@ function ShopsIndex() {
       <div className="mt-8 space-y-8">
         {grouped.map(([code, list]) => (
           <section key={code}>
-            <h2 className="border-b-2 border-ink pb-1 font-display text-xl font-bold text-foreground">
+            <h2 className="border-b border-rule pb-2 font-display text-xl font-bold text-foreground">
               {countryName(code)}{" "}
               <span className="font-mono text-xs font-normal text-muted-foreground">
                 {list.length} {list.length === 1 ? "shop" : "shops"}
               </span>
             </h2>
-            <div className="mt-3 grid gap-3">
+            <div className="mt-4 grid gap-4">
               {list.map((shop) => (
                 <ShopCard key={shop.id} shop={shop} fish={fish.trim()} />
               ))}
@@ -243,7 +250,7 @@ function ShopsIndex() {
         ))}
       </div>
 
-      <div className="mt-10 border-4 border-ink bg-muted/40 p-4 text-xs leading-relaxed text-muted-foreground">
+      <div className="mt-10 rounded-2xl border border-rule bg-muted/40 p-5 text-xs leading-relaxed text-muted-foreground">
         <p>
           <strong className="text-foreground">How this list works.</strong> We leave out chains and
           franchise pet superstores. A listing says "Independently owned" only when we have a reason
@@ -259,14 +266,14 @@ function ShopsIndex() {
         </p>
       </div>
 
-      <div className="mt-4 flex flex-col gap-3 border-4 border-ink bg-paper p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-rule bg-card p-5 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-muted-foreground">
           <strong className="text-foreground">Before you buy:</strong> check the fish suits your
           tank and the fish already in it.
         </p>
         <Link
           to="/calculator"
-          className="inline-flex min-h-11 shrink-0 items-center justify-center border-4 border-ink bg-ink px-4 text-sm font-semibold text-on-ink"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-ink px-4 text-sm font-semibold text-on-ink transition-opacity hover:opacity-90"
         >
           Check my tank
         </Link>
