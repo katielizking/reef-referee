@@ -49,25 +49,23 @@ This is a summary of public lists, not legal advice. The site says so on every p
 
 ## Sources
 
-| Where | List | Version |
-|---|---|---|
-| Federal | DAFF permitted live freshwater ornamental fish list | effective 17 May 2024 |
-| Federal | EPBC Act list of threatened species, compilation 224 | 12 Dec 2026 |
-| NSW | DPIRD Primefact PUB21/2, notifiable aquatic freshwater pests | Oct 2023 |
-| NSW | DPIRD threatened species list (Fisheries Management Act 1994) | current |
-| VIC | Noxious aquatic species declaration, Gazette S744 | 23 Dec 2025 |
-| VIC | FFG Act Threatened List | July 2026 |
-| QLD | Biosecurity Regulation 2016 sch 1 pt 6, as amended by SL 2026 No 35 | 27 Apr 2026 |
-| QLD | Protected fish and invertebrates you can keep | updated 11 May 2026 |
-| WA | DPIRD noxious fish list (FRMR 1995 sch 5 extract) | 12 Dec 2024 |
-| WA | DPIRD high-risk non-endemic fish list | undated |
-| WA | DPIRD importing and keeping live fish | updated 2 Oct 2024 |
-| SA | PIRSA noxious fish list | updated 11 Jun 2026 |
-| SA | Fisheries Management (General) Regulations 2017 sch 5 | 20 Aug 2026 |
-| TAS | IFS permissible imports list, freshwater aquarium fish | V9.0 June 2026 |
-| TAS | Inland Fisheries (Controlled Fish) Order 2015 | sch amended 3 Apr 2019 |
-| NT | Fisheries Regulations 1992 noxious fish | list from 2012 |
-| ACT | Biosecurity declaration NI2026-262 | in force 5 Jun 2026 |
+- Federal: DAFF permitted live freshwater ornamental fish list (effective 17 May 2024)
+- Federal: EPBC Act list of threatened species, compilation 224 (12 Dec 2026)
+- NSW: DPIRD Primefact PUB21/2, notifiable aquatic freshwater pests (Oct 2023)
+- NSW: DPIRD threatened species list (Fisheries Management Act 1994) (current)
+- VIC: Noxious aquatic species declaration, Gazette S744 (23 Dec 2025)
+- VIC: FFG Act Threatened List (July 2026)
+- QLD: Biosecurity Regulation 2016 sch 1 pt 6, as amended by SL 2026 No 35 (27 Apr 2026)
+- QLD: Protected fish and invertebrates you can keep (updated 11 May 2026)
+- WA: DPIRD noxious fish list (FRMR 1995 sch 5 extract) (12 Dec 2024)
+- WA: DPIRD high-risk non-endemic fish list (undated)
+- WA: DPIRD importing and keeping live fish (updated 2 Oct 2024)
+- SA: PIRSA noxious fish list (updated 11 Jun 2026)
+- SA: Fisheries Management (General) Regulations 2017 sch 5 (20 Aug 2026)
+- TAS: IFS permissible imports list, freshwater aquarium fish (V9.0 June 2026)
+- TAS: Inland Fisheries (Controlled Fish) Order 2015 (sch amended 3 Apr 2019)
+- NT: Fisheries Regulations 1992 noxious fish (list from 2012)
+- ACT: Biosecurity declaration NI2026-262 (in force 5 Jun 2026)
 
 Links are in the seed and in `src/lib/au-legality.ts`.
 
