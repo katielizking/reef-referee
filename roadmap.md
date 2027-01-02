@@ -28,7 +28,7 @@
 - [x] 1.2 Start a cycling log from the calculator results
 - [x] 1.3 Account prompt after a guest saves a plan
 - [x] 1.4 Starter water follows the first fish added
-- [x] 2.1 Source the species with no care source link: batches 1 to 7 give all 215 listed species a care source (docs/species-sourcing/); kabia and Leggett's rainbowfish are hidden, not deleted, because neither has aquarium-level care data
+- [x] 2.1 Source the species with no care source link: batches 1 to 7 leave no listed species without a care source label, many at low confidence (docs/species-sourcing/); kabia and Leggett's rainbowfish are hidden, not deleted, because neither has aquarium-level care data
 - [ ] 2.2 Set published minimum group sizes (69 shoaling species carry exactly 6)
 - [ ] 2.3 Same-species rules: fill fields, then engine rules one at a time with tests
 - [ ] 2.4 Review the 35 predator flags against sources

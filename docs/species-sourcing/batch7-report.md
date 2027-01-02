@@ -2,7 +2,7 @@
 
 Reviewed 2 January 2027. SQL in `supabase/seed/species_sourcing_batch7.sql`.
 
-After this batch every listed species has a cited care source: 215 listed, 2 hidden.
+After this batch 215 species are listed and 2 are hidden. No listed species is left without a care source label, though many of the newer ones are low confidence.
 
 ## Hidden, not deleted
 
