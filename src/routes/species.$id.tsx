@@ -6,7 +6,7 @@ import {
   notFound,
   redirect,
 } from "@tanstack/react-router";
-import { isUuid, speciesParam, speciesPath } from "@/lib/species-url";
+import { RENAMED_SPECIES, isListed, isUuid, speciesParam, speciesPath } from "@/lib/species-url";
 import { slugify } from "@/lib/tank-idea-collections";
 import { TWO_CHECKS } from "@/lib/two-checks";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
@@ -69,8 +69,19 @@ const speciesByIdQuery = (id: string) =>
         return match;
       }
       if (error) throw error;
-      if (!data) throw notFound();
-      return data as unknown as Species;
+      if (data) return data as unknown as Species;
+      // A renamed species: find it under its new slug, and the loader redirects there.
+      const renamed = RENAMED_SPECIES[id.toLowerCase()];
+      if (renamed) {
+        const next = await supabase
+          .from("species")
+          .select("*")
+          .eq("slug" as "id", renamed)
+          .maybeSingle();
+        if (next.error) throw next.error;
+        if (next.data) return next.data as unknown as Species;
+      }
+      throw notFound();
     },
     staleTime: 5 * 60 * 1000,
   });
@@ -161,6 +172,7 @@ export const Route = createFileRoute("/species/$id")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: absoluteUrl(speciesPath(s)) },
         ...ogImage("/og/species.png"),
+        ...(isListed(s) ? [] : [{ name: "robots", content: "noindex" }]),
       ],
       links: [{ rel: "canonical", href: absoluteUrl(speciesPath(s)) }],
     };
@@ -498,7 +510,7 @@ function SpeciesGuide() {
   const { id } = Route.useParams();
   const { data: s } = useSuspenseQuery(speciesByIdQuery(id));
   const { data: allSpecies } = useSuspenseQuery(allSpeciesQuery);
-  const related = findRelated(s, allSpecies);
+  const related = findRelated(s, allSpecies.filter(isListed));
   const evidence = speciesEvidence(s);
 
   return (
@@ -534,6 +546,13 @@ function SpeciesGuide() {
           {alsoKnownAs(s).length > 0 && (
             <p className="mt-1 text-sm text-muted-foreground">
               Also sold as {alsoKnownAs(s).join(", ")}
+            </p>
+          )}
+          {!isListed(s) && (
+            <p className="mt-4 max-w-md rounded-xl bg-warn/20 px-3 py-2 text-sm text-foreground">
+              We no longer list this fish, because it is rarely or never kept in aquariums and there
+              is no aquarium care data to check it against. Plans that already include it still
+              work.
             </p>
           )}
           <p className="mt-6 max-w-md text-sm leading-relaxed text-muted-foreground">

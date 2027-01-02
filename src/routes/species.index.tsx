@@ -8,7 +8,7 @@ import { SpeciesPortrait } from "@/components/SpeciesPortrait";
 import { useTankDraft } from "@/components/TankDraftProvider";
 import { alsoKnownAs, searchableNames } from "@/lib/species-names";
 import { useNoMatchSearchLog } from "@/lib/search-log";
-import { speciesParam } from "@/lib/species-url";
+import { isListed, speciesParam } from "@/lib/species-url";
 import {
   BIOTOPE_LABEL,
   type BiotopeRegion,
@@ -85,7 +85,8 @@ const FIT_STYLE: Record<FitVerdict, string> = {
 };
 
 function SpeciesIndex() {
-  const { data } = useSuspenseQuery(speciesListQuery);
+  const { data: catalogue } = useSuspenseQuery(speciesListQuery);
+  const data = useMemo(() => catalogue.filter(isListed), [catalogue]);
   const isLoading = false;
   const { state: plan, hydrated } = useTankDraft();
   const [units] = useUnitSystem();

@@ -10,7 +10,7 @@ import {
   matchesFilters,
   type GroupBand,
 } from "@/lib/species-fit";
-import { speciesParam } from "@/lib/species-url";
+import { isListed, speciesParam } from "@/lib/species-url";
 import { sizeParam } from "@/lib/tank-links";
 import { TANK_SIZE_PAGES, findTankSizePage, ideasNearSize } from "@/lib/tank-idea-collections";
 import { BrowseIdeas, IdeaCards } from "@/components/IdeaCollectionPage";
@@ -54,8 +54,9 @@ function FishForSize() {
   const page = Route.useLoaderData();
   const { data: catalogue } = useSuspenseQuery(speciesListQuery);
   const [length] = page.dimensions;
-  const fits = catalogue.filter((s) =>
-    matchesFilters(s, { ...NO_FILTERS, litres: page.litres, lengthCm: length }),
+  const fits = catalogue.filter(
+    (s) =>
+      isListed(s) && matchesFilters(s, { ...NO_FILTERS, litres: page.litres, lengthCm: length }),
   );
   const ideas = ideasNearSize(page.litres);
   const others = TANK_SIZE_PAGES.filter((p) => p.slug !== page.slug);

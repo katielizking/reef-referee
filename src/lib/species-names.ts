@@ -9,6 +9,9 @@ import type { Species } from "./types";
 /** Other common names a fish is sold under, keyed by lower-case scientific name. */
 const ALSO_KNOWN_AS: Record<string, string[]> = {
   "betta splendens": ["Siamese fighting fish"],
+  "knodus borki": ["Blue Peru tetra", "Boehlkea fredcochui (older trade label)"],
+  "aulonocara sp.": ["Emperor peacock", "Peacock cichlid hybrid"],
+  "glossolepis multisquamata": ["Mamberamo rainbowfish", "Glossolepis sp. Mamberamo"],
 };
 
 export function alsoKnownAs(sp: Pick<Species, "scientific_name">): string[] {

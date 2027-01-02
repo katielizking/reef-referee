@@ -56,6 +56,7 @@ import {
   useSpecies,
   useInvertebrates,
 } from "@/lib/data";
+import { isListed } from "@/lib/species-url";
 
 import { useAccount } from "@/lib/account";
 import { useCreateTank, useTrackedTanks } from "@/lib/tracker";
@@ -82,6 +83,8 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
   const [confirmingReset, setConfirmingReset] = useState(false);
 
   const species = useSpecies();
+  // Hidden species stay in the catalogue so saved plans load, but aren't offered.
+  const listedSpecies = useMemo(() => (species.data ?? []).filter(isListed), [species.data]);
   const invertebrates = useInvertebrates();
   const plants = usePlants();
   const hardscape = useHardscape();
@@ -586,7 +589,7 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                   <TankSetupPanel
                     state={state}
                     setState={setState}
-                    species={species.data!}
+                    species={listedSpecies}
                     plants={plants.data ?? []}
                     hardscape={hardscape.data ?? []}
                     filters={filters.data!}
@@ -629,7 +632,7 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                   <section id="your-fish" className="planner-column" aria-labelledby="fish-heading">
                     <h2 id="fish-heading">2 · Your fish</h2>
                     <p className="planner-help">Search a species, then adjust its group.</p>
-                    <SpeciesAdder state={state} setState={setState} species={species.data!} />
+                    <SpeciesAdder state={state} setState={setState} species={listedSpecies} />
                     <p className="mt-5 text-sm text-muted-foreground">
                       {state.species.length} species ·{" "}
                       {state.species.reduce((n, row) => n + row.quantity, 0)} fish
@@ -710,7 +713,7 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                         <CompatibleSuggestions
                           state={state}
                           setState={setState}
-                          species={species.data!}
+                          species={listedSpecies}
                         />
                       </>
                     )}
