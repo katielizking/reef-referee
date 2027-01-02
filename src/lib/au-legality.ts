@@ -210,9 +210,9 @@ const VALID_STATUS = new Set<StateLegalStatus>(["banned", "permit", "protected_w
 
 /** Reads the jsonb column defensively: rows saved before it existed have none. */
 export function stateEntries(s: Pick<Species, "legal_by_state">): StateLegalEntry[] {
-  const raw = s.legal_by_state;
+  const raw: unknown = s.legal_by_state;
   if (!Array.isArray(raw)) return [];
-  return raw.filter(
+  return (raw as unknown[]).filter(
     (e): e is StateLegalEntry =>
       !!e &&
       typeof e === "object" &&

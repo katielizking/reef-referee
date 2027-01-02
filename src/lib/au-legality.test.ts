@@ -60,7 +60,8 @@ describe("stateLegality", () => {
   });
 
   it("ignores malformed entries", () => {
-    expect(stateEntries({ legal_by_state: [{ j: "NSW", status: "legal" }, null, 3] })).toEqual([]);
-    expect(stateEntries({ legal_by_state: "oops" })).toEqual([]);
+    const broken = [{ j: "NSW", status: "legal" }, null, 3] as never;
+    expect(stateEntries({ legal_by_state: broken })).toEqual([]);
+    expect(stateEntries({ legal_by_state: "oops" as never })).toEqual([]);
   });
 });
