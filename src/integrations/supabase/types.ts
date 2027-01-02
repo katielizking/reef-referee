@@ -556,10 +556,10 @@ export type Database = {
           fish_risk_note: string | null
           id: string
           invert_group: string
+          legal_by_state: NonNullable<Json>
           legal_note: string | null
-          legal_status: string
-          legal_by_state: Json
           legal_states_reviewed_on: string | null
+          legal_status: string
           min_group_size: number
           min_tank_litres: number
           native_ph_max: number
@@ -587,10 +587,10 @@ export type Database = {
           fish_risk_note?: string | null
           id?: string
           invert_group?: string
+          legal_by_state?: NonNullable<Json>
           legal_note?: string | null
-          legal_status?: string
-          legal_by_state?: Json
           legal_states_reviewed_on?: string | null
+          legal_status?: string
           min_group_size?: number
           min_tank_litres: number
           native_ph_max: number
@@ -617,10 +617,10 @@ export type Database = {
           fish_risk_note?: string | null
           id?: string
           invert_group?: string
+          legal_by_state?: NonNullable<Json>
           legal_note?: string | null
-          legal_status?: string
-          legal_by_state?: Json
           legal_states_reviewed_on?: string | null
+          legal_status?: string
           min_group_size?: number
           min_tank_litres?: number
           native_ph_max?: number
@@ -726,18 +726,24 @@ export type Database = {
           conspecific_sex_ratio_note: string | null
           conspecific_strategy: string
           fin_nipper: boolean
+          hidden: boolean
           id: string
           is_schooling: boolean
+          legal_by_state: NonNullable<Json>
+          legal_confidence: string
+          legal_import_status: string
           legal_in_australia: boolean
           legal_note: string | null
-          legal_status: string
-          legal_by_state: Json
+          legal_possession_status: string
+          legal_reviewed_on: string | null
+          legal_source_label: string | null
+          legal_source_url: string | null
           legal_states_reviewed_on: string | null
+          legal_status: string
           long_finned: boolean
           min_group_size: number
-          min_tank_litres: number
-          hidden: boolean
           min_tank_length_cm: number | null
+          min_tank_litres: number
           native_habitat_type: string
           native_ph_max: number
           native_ph_min: number
@@ -764,18 +770,24 @@ export type Database = {
           conspecific_sex_ratio_note?: string | null
           conspecific_strategy?: string
           fin_nipper?: boolean
+          hidden?: boolean
           id?: string
           is_schooling?: boolean
+          legal_by_state?: NonNullable<Json>
+          legal_confidence?: string
+          legal_import_status?: string
           legal_in_australia?: boolean
           legal_note?: string | null
-          legal_status?: string
-          legal_by_state?: Json
+          legal_possession_status?: string
+          legal_reviewed_on?: string | null
+          legal_source_label?: string | null
+          legal_source_url?: string | null
           legal_states_reviewed_on?: string | null
+          legal_status?: string
           long_finned?: boolean
           min_group_size?: number
-          min_tank_litres: number
-          hidden?: boolean
           min_tank_length_cm?: number | null
+          min_tank_litres: number
           native_habitat_type: string
           native_ph_max: number
           native_ph_min: number
@@ -801,18 +813,24 @@ export type Database = {
           conspecific_sex_ratio_note?: string | null
           conspecific_strategy?: string
           fin_nipper?: boolean
+          hidden?: boolean
           id?: string
           is_schooling?: boolean
+          legal_by_state?: NonNullable<Json>
+          legal_confidence?: string
+          legal_import_status?: string
           legal_in_australia?: boolean
           legal_note?: string | null
-          legal_status?: string
-          legal_by_state?: Json
+          legal_possession_status?: string
+          legal_reviewed_on?: string | null
+          legal_source_label?: string | null
+          legal_source_url?: string | null
           legal_states_reviewed_on?: string | null
+          legal_status?: string
           long_finned?: boolean
           min_group_size?: number
-          min_tank_litres?: number
-          hidden?: boolean
           min_tank_length_cm?: number | null
+          min_tank_litres?: number
           native_habitat_type?: string
           native_ph_max?: number
           native_ph_min?: number
