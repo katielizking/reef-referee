@@ -359,7 +359,9 @@ function StateLegalityTable({ s }: { s: Species }) {
         {legality.rows.map((row) => (
           <li key={row.code} className="p-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm font-semibold text-foreground">{row.name} ({row.code})</span>
+              <span className="text-sm font-semibold text-foreground">
+                {row.name} ({row.code})
+              </span>
               <span className={STATE_STATUS_STYLE[row.status]}>{row.label}</span>
             </div>
             {row.note && <p className="mt-1 text-sm text-foreground">{row.note}</p>}
