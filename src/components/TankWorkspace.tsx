@@ -57,6 +57,7 @@ import {
   useInvertebrates,
 } from "@/lib/data";
 import { isListed } from "@/lib/species-url";
+import { isVisualiserAvailable } from "@/lib/visualiser-availability";
 
 import { useAccount } from "@/lib/account";
 import { useCreateTank, useTrackedTanks } from "@/lib/tracker";
@@ -428,6 +429,7 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
   }
 
   const linkSearch = { tank: tankSlug, remix: remixSlug };
+  const showVisualiserLink = isVisualiserAvailable();
   return (
     <>
       <main id="calculator" tabIndex={-1} className="planner-surface">
@@ -717,9 +719,11 @@ export function TankWorkspace({ visualiser = false }: { visualiser?: boolean }) 
                         />
                       </>
                     )}
-                    <Link to="/visualiser" search={linkSearch} className="planner-primary">
-                      Plan this tank in 3D <span aria-hidden>→</span>
-                    </Link>
+                    {showVisualiserLink && (
+                      <Link to="/visualiser" search={linkSearch} className="planner-primary">
+                        Plan this tank in 3D <span aria-hidden>→</span>
+                      </Link>
+                    )}
                     {state.species.length > 0 && (
                       <div className="mt-3 rounded-xl border border-rule bg-card p-4">
                         <p className="text-sm text-muted-foreground">

@@ -1,6 +1,10 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { TankWorkspace } from "@/components/TankWorkspace";
+import { isVisualiserAvailable } from "@/lib/visualiser-availability";
 export const Route = createFileRoute("/visualiser")({
+  beforeLoad: () => {
+    if (!isVisualiserAvailable()) throw notFound();
+  },
   validateSearch: (search: Record<string, unknown>): { tank?: string; remix?: string } => ({
     tank: typeof search.tank === "string" ? search.tank : undefined,
     remix: typeof search.remix === "string" ? search.remix : undefined,

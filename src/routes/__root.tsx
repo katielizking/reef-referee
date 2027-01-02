@@ -20,6 +20,7 @@ import { TankDraftProvider } from "@/components/TankDraftProvider";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { absoluteUrl, ogImage, SUPPORT_URL } from "@/lib/site";
 import { initializePostHog } from "@/lib/posthog";
+import { isVisualiserAvailable } from "@/lib/visualiser-availability";
 import { captureSentryError } from "@/lib/sentry";
 import { AccountProvider, useAccount, useSignOut } from "@/lib/account";
 import {
@@ -186,9 +187,15 @@ function RootComponent() {
   );
 }
 
-const NAV_ITEMS: Array<{ to: string; label: string; exact?: boolean; hash?: string }> = [
+const NAV_ITEMS: Array<{
+  to: string;
+  label: string;
+  exact?: boolean;
+  hash?: string;
+  visualiser?: boolean;
+}> = [
   { to: "/calculator", label: "Calculator" },
-  { to: "/visualiser", label: "Visualiser" },
+  { to: "/visualiser", label: "Visualiser", visualiser: true },
   { to: "/species", label: "Fish library" },
   { to: "/tracker", label: "Tracker" },
   { to: "/tank-ideas", label: "Tank Ideas" },
@@ -198,6 +205,7 @@ const NAV_ITEMS: Array<{ to: string; label: string; exact?: boolean; hash?: stri
 
 function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const showVisualiser = isVisualiserAvailable();
   const location = useLocation();
   const showThemeToggle = location.pathname !== "/";
 
@@ -217,7 +225,7 @@ function SiteHeader() {
         </Link>
         <div className="hidden items-center gap-2 xl:flex">
           <nav aria-label="Primary" className="app-nav flex items-center gap-1 text-sm">
-            {NAV_ITEMS.map((item) => (
+            {NAV_ITEMS.filter((item) => !item.visualiser || showVisualiser).map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -259,7 +267,7 @@ function SiteHeader() {
                 </p>
               </SheetHeader>
               <nav aria-label="Mobile" className="flex flex-1 flex-col gap-1 overflow-y-auto p-3">
-                {NAV_ITEMS.map((item) => (
+                {NAV_ITEMS.filter((item) => !item.visualiser || showVisualiser).map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
@@ -404,6 +412,7 @@ const footerGroups: Array<{
 ];
 
 function SiteFooter() {
+  const showVisualiser = isVisualiserAvailable();
   return (
     <footer className="app-footer relative mt-20 border-t border-foreground/10 bg-ink text-on-ink">
       <div className="mx-auto w-full max-w-[1440px] px-[clamp(24px,5.8vw,88px)] pb-8 pt-12">
@@ -423,7 +432,9 @@ function SiteFooter() {
                 {group.heading}
               </h3>
               <ul className="mt-3 space-y-2">
-                {group.links.map((link) => (
+                {group.links
+                  .filter((link) => link.to !== "/visualiser" || showVisualiser)
+                  .map((link) => (
                   <li key={link.label}>
                     {link.to ? (
                       <Link to={link.to} className={footerLinkClass}>
