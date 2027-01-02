@@ -28,7 +28,7 @@
 - [x] 1.2 Start a cycling log from the calculator results
 - [x] 1.3 Account prompt after a guest saves a plan
 - [x] 1.4 Starter water follows the first fish added
-- [ ] 2.1 Source the species with no care source link: batches 1 to 4 cover 204 of 217 species (docs/species-sourcing/); left: cochu's blue tetra and emperor peacock need name decisions, 11 species have no aquarium-level source
+- [ ] 2.1 Source the species with no care source link: batches 1 to 6 cover 212 of 217 species (docs/species-sourcing/); left: cochu's blue tetra, emperor peacock and Mamberamo rainbowfish need name decisions, kabia and Leggett's rainbowfish have no aquarium-level source
 - [ ] 2.2 Set published minimum group sizes (69 shoaling species carry exactly 6)
 - [ ] 2.3 Same-species rules: fill fields, then engine rules one at a time with tests
 - [ ] 2.4 Review the 35 predator flags against sources
