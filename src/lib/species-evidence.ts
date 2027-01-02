@@ -35,7 +35,13 @@ export const PHOTO_EVIDENCE: EvidenceItem = {
 };
 
 function formatDate(isoDate: string): string {
-  return new Date(`${isoDate}T00:00:00`).toLocaleDateString();
+  // Fixed to Australian day-month order: the server renders in US order otherwise,
+  // so 2 Jan 2027 read as "1/2/2027".
+  return new Date(`${isoDate}T00:00:00`).toLocaleDateString("en-AU", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
 }
 
 export function careEvidence(s: Species): EvidenceItem {
