@@ -210,6 +210,22 @@ export function InvertebrateChecks({ state }: { state: TankState }) {
               </p>
               <p className="text-sm text-foreground">{issue.reason}</p>
               <p className="text-sm text-muted-foreground">{issue.fix}</p>
+              {issue.sources && issue.sources.length > 0 && (
+                <ul className="mt-1 space-y-0.5">
+                  {issue.sources.map((src) => (
+                    <li key={src.url}>
+                      <a
+                        href={src.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs text-primary hover:underline"
+                      >
+                        {src.label} ({src.version})
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
         </ul>

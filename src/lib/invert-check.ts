@@ -6,6 +6,7 @@
  * never been calibrated for invertebrates. These checks are reported on their
  * own, in plain language, and never change the overall score.
  */
+import { JURISDICTIONS, stateLegality } from "./au-legality";
 import type { Invertebrate, Species, TankState } from "./types";
 
 export type InvertSeverity = "critical" | "caution" | "note";
@@ -24,6 +25,50 @@ export interface InvertIssue {
   subject: string;
   reason: string;
   fix: string;
+  /** Government lists behind a check_local_rules issue. */
+  sources?: { label: string; url: string; version: string }[];
+}
+
+/** No live freshwater shrimp, snail, crayfish or crab is on the EPBC Live Import List. */
+export const INVERT_IMPORT_NOTE =
+  "It cannot be imported into Australia, so any sold here are locally bred.";
+
+function listNames(codes: string[]): string {
+  if (codes.length <= 1) return codes.join("");
+  return `${codes.slice(0, -1).join(", ")} and ${codes[codes.length - 1]}`;
+}
+
+/** The state rules issue for one invertebrate, or null when no list names it. */
+export function invertStateIssue(inv: Invertebrate): InvertIssue | null {
+  const legality = stateLegality(inv);
+  if (!legality.reviewed) return null;
+  const name = inv.common_name;
+  const listed = legality.rows.filter((r) => r.status !== "none");
+  if (listed.length === 0) return null;
+  const sources = listed
+    .flatMap((r) => r.sources)
+    .filter((src, i, all) => all.findIndex((o) => o.url === src.url) === i);
+  if (legality.banned.length === JURISDICTIONS.length) {
+    return {
+      code: "check_local_rules",
+      severity: "critical",
+      subject: name,
+      reason: `${name} is banned in every Australian state and territory.`,
+      fix: "Leave it out of the tank.",
+      sources,
+    };
+  }
+  const banned = legality.banned.length ? `Banned in ${listNames(legality.banned)}. ` : "";
+  const checkFirst = listed.filter((r) => r.status !== "banned").map((r) => r.code);
+  const check = checkFirst.length ? `Check first in ${listNames(checkFirst)}. ` : "";
+  return {
+    code: "check_local_rules",
+    severity: legality.banned.length ? "caution" : "note",
+    subject: name,
+    reason: `${name}: ${banned}${check}${INVERT_IMPORT_NOTE}`.trim(),
+    fix: "Check the rules for your state or territory before buying.",
+    sources,
+  };
 }
 
 const SEVERITY_ORDER: Record<InvertSeverity, number> = {
@@ -137,7 +182,12 @@ export function checkInvertebrates(state: TankState): InvertIssue[] {
       });
     }
 
-    if (inv.legal_status === "prohibited") {
+    const stateIssue = invertStateIssue(inv);
+    if (stateIssue) {
+      issues.push(stateIssue);
+    } else if (inv.legal_states_reviewed_on) {
+      // Reviewed and on no list: nothing to flag.
+    } else if (inv.legal_status === "prohibited") {
       issues.push({
         code: "check_local_rules",
         severity: "critical",

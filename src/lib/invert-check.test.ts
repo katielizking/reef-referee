@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { checkInvertebrates, invertebrateBioload } from "./invert-check";
+import { checkInvertebrates, invertebrateBioload, invertStateIssue } from "./invert-check";
 import type { Invertebrate, Species, TankState } from "./types";
 
 const invert = (over: Partial<Invertebrate> = {}): Invertebrate => ({
@@ -226,5 +226,65 @@ describe("invertebrateBioload", () => {
       tank({ invertebrates: [{ invertebrate: invert(), quantity: 10 }] }),
     );
     expect(total).toBeCloseTo(0.3, 5);
+  });
+});
+
+describe("invertebrate state rules", () => {
+  const src = {
+    source_label: "A government list",
+    source_url: "https://example.gov.au/list",
+    source_date: "2026",
+  };
+  const everywhere = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "NT", "ACT"].map((j) => ({
+    j,
+    status: "banned",
+    note: "Banned here.",
+    ...src,
+  }));
+
+  it("is critical when banned in every state and territory", () => {
+    const issue = invertStateIssue(
+      invert({
+        common_name: "Red swamp crayfish",
+        legal_by_state: everywhere,
+        legal_states_reviewed_on: "2027-01-02",
+      }),
+    );
+    expect(issue?.severity).toBe("critical");
+    expect(issue?.reason).toMatch(/banned in every Australian state and territory/);
+    expect(issue?.sources).toHaveLength(1);
+  });
+
+  it("names the states to check and ignores the old legal status once reviewed", () => {
+    const issues = checkInvertebrates(
+      tank({
+        invertebrates: [
+          {
+            invertebrate: invert({
+              common_name: "Cherry shrimp",
+              legal_status: "prohibited",
+              legal_by_state: [
+                { j: "WA", status: "check", note: "Ask DPIRD.", ...src },
+                { j: "TAS", status: "check", note: "Not on the list.", ...src },
+              ],
+              legal_states_reviewed_on: "2027-01-02",
+            }),
+            quantity: 12,
+          },
+        ],
+      }),
+    );
+    const legal = issues.filter((i) => i.code === "check_local_rules");
+    expect(legal).toHaveLength(1);
+    expect(legal[0].severity).toBe("note");
+    expect(legal[0].reason).toBe(
+      "Cherry shrimp: Check first in WA and TAS. It cannot be imported into Australia, so any sold here are locally bred.",
+    );
+  });
+
+  it("flags nothing when reviewed and no list names it", () => {
+    expect(
+      invertStateIssue(invert({ legal_by_state: [], legal_states_reviewed_on: "2027-01-02" })),
+    ).toBeNull();
   });
 });

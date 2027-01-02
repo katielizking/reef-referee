@@ -33,7 +33,7 @@
 - [ ] 2.3 Same-species rules: fill fields, then engine rules one at a time with tests
 - [ ] 2.4 Review the 35 predator flags against sources
 - [ ] 2.5 Note on evidence needed for a calibrated waste-load model
-- [x] 2.6 Australian state and territory keeping rules for all 215 listed species, with the list and date behind each (docs/legality/); invertebrates not done yet
+- [x] 2.6 Australian state and territory keeping rules for all 215 listed species, with the list and date behind each (docs/legality/), and the same for the 31 invertebrates
 - [ ] 3.1 Count photo gaps, then add a Wikimedia Commons fallback
 - [ ] 4.1 Three researched blog articles (shoal sizes, hard water fish, first four weeks)
 - [ ] 4.2 Update product claims after scoring changes

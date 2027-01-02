@@ -558,6 +558,8 @@ export type Database = {
           invert_group: string
           legal_note: string | null
           legal_status: string
+          legal_by_state: Json
+          legal_states_reviewed_on: string | null
           min_group_size: number
           min_tank_litres: number
           native_ph_max: number
@@ -587,6 +589,8 @@ export type Database = {
           invert_group?: string
           legal_note?: string | null
           legal_status?: string
+          legal_by_state?: Json
+          legal_states_reviewed_on?: string | null
           min_group_size?: number
           min_tank_litres: number
           native_ph_max: number
@@ -615,6 +619,8 @@ export type Database = {
           invert_group?: string
           legal_note?: string | null
           legal_status?: string
+          legal_by_state?: Json
+          legal_states_reviewed_on?: string | null
           min_group_size?: number
           min_tank_litres?: number
           native_ph_max?: number

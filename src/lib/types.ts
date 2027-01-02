@@ -126,6 +126,9 @@ export interface Invertebrate {
   /** Local reference material only, never scored. */
   legal_status?: string;
   legal_note?: string | null;
+  /** State and territory listings, same format as Species.legal_by_state. */
+  legal_by_state?: StateLegalRecord[] | null;
+  legal_states_reviewed_on?: string | null;
   native_ph_min: number;
   native_ph_max: number;
   native_temp_min_c: number;
