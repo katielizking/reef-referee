@@ -11,6 +11,24 @@
 -- The federal import columns are reset from the DAFF list (17 May 2024, unchanged as at 2 Jan 2027).
 -- Safe to re-run. Only the listed slugs change; hidden species are left alone.
 
+-- The live database never ran the Aug and Sept 2026 legality migrations
+-- (20260826000000_species_legality_evidence.sql, 20260918000100_local_stock_legal_status.sql),
+-- so this file adds every column it writes, with the same defaults and checks.
+alter table public.species add column if not exists legal_status text not null default 'permitted';
+alter table public.species add column if not exists legal_note text;
+alter table public.species add column if not exists legal_in_australia boolean not null default true;
+alter table public.species add column if not exists legal_import_status text not null default 'unknown'
+  check (legal_import_status in ('permitted_with_conditions', 'not_permitted', 'not_applicable_native', 'unknown'));
+alter table public.species add column if not exists legal_possession_status text not null default 'check_state_rules'
+  check (legal_possession_status in ('generally_permitted_check_state', 'check_state_permits', 'prohibited_or_restricted', 'check_state_rules'));
+alter table public.species add column if not exists legal_source_label text;
+alter table public.species add column if not exists legal_source_url text;
+alter table public.species add column if not exists legal_reviewed_on date;
+alter table public.species add column if not exists legal_confidence text not null default 'incomplete'
+  check (legal_confidence in ('verified', 'medium', 'incomplete'));
+alter table public.species drop constraint if exists species_legal_status_check;
+alter table public.species add constraint species_legal_status_check
+  check (legal_status in ('permitted', 'native', 'not_importable', 'prohibited'));
 alter table public.species add column if not exists legal_by_state jsonb not null default '[]'::jsonb;
 alter table public.species add column if not exists legal_states_reviewed_on date;
 
