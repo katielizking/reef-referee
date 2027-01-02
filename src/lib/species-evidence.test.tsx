@@ -122,3 +122,29 @@ describe("species evidence scope", () => {
     expect(html).not.toMatch(/verified/i);
   });
 });
+
+describe("regionalEvidence with state lists", () => {
+  it("uses the state summary for the keeping label and add warning", () => {
+    const r = regionalEvidence(
+      fish({
+        ...sourced,
+        legal_status: "native",
+        legal_import_status: "not_applicable_native",
+        legal_states_reviewed_on: "2027-01-02",
+        legal_by_state: [
+          {
+            j: "NSW",
+            status: "permit",
+            note: "Endangered in NSW.",
+            source_label: "NSW list",
+            source_url: "https://example.gov.au/nsw",
+            source_date: "2008",
+          },
+        ],
+      }),
+    );
+    expect(r.possessionLabel).toBe("Permit needed in NSW");
+    expect(r.addWarning).toMatch(/needs a permit in NSW/);
+    expect(r.summary).toMatch(/native to Australia, so it is not on the federal import list/);
+  });
+});

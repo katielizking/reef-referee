@@ -75,6 +75,10 @@ export interface Species {
   legal_source_url: string | null;
   legal_reviewed_on: string | null;
   legal_confidence: "verified" | "medium" | "incomplete";
+  /** State and territory listings; see src/lib/au-legality.ts. Optional because saved drafts predate it. */
+  legal_by_state?: unknown;
+  /** The day the state and territory lists were checked for this fish. */
+  legal_states_reviewed_on?: string | null;
   care_source_label?: string | null;
   care_source_url?: string | null;
   care_reviewed_on?: string | null;
