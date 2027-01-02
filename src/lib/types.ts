@@ -40,6 +40,8 @@ export interface Species {
   min_tank_litres: number;
   /** Published tank base length in cm, where a care source gives one. */
   min_tank_length_cm?: number | null;
+  /** Kept in the table so saved plans still load, but left out of lists, search and the sitemap. */
+  hidden?: boolean | null;
   adult_size_cm: number;
   bioload_factor: number;
   swim_zone: SwimZone;

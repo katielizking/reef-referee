@@ -86,7 +86,8 @@ export const Route = createFileRoute("/sitemap.xml")({
             priority: "0.5",
           });
         });
-        (species.data ?? []).forEach((s: { id: string; slug?: string }) => {
+        (species.data ?? []).forEach((s: { id: string; slug?: string; hidden?: boolean }) => {
+          if (s.hidden) return;
           entries.push({
             path: speciesPath(s),
             changefreq: "monthly",

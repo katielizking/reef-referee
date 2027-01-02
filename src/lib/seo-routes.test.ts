@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isUuid, speciesParam, speciesPath } from "./species-url";
+import { RENAMED_SPECIES, isListed, isUuid, speciesParam, speciesPath } from "./species-url";
 import { parseSizeParam, sizeParam } from "./tank-links";
 import {
   IDEA_COLLECTIONS,
@@ -23,6 +23,19 @@ describe("species URLs", () => {
     expect(slugify("Yellow-tailed Congo tetra")).toBe("yellow-tailed-congo-tetra");
     expect(slugify("Leggett's rainbowfish")).toBe("leggett-s-rainbowfish");
     expect(slugify("  Kuhli loach ")).toBe("kuhli-loach");
+  });
+
+  it("sends renamed species to the slug their new name gets", () => {
+    expect(RENAMED_SPECIES["emperor-peacock-cichlid"]).toBe(slugify("Assorted peacock cichlid"));
+    expect(RENAMED_SPECIES["mamberamo-rainbowfish"]).toBe(slugify("Red-eyed tiger rainbowfish"));
+    for (const [from, to] of Object.entries(RENAMED_SPECIES)) expect(from).not.toBe(to);
+  });
+
+  it("lists species unless they are hidden", () => {
+    expect(isListed({ hidden: true })).toBe(false);
+    expect(isListed({ hidden: false })).toBe(true);
+    expect(isListed({})).toBe(true);
+    expect(isListed({ hidden: null })).toBe(true);
   });
 });
 
