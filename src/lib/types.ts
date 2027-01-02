@@ -31,6 +31,16 @@ export type FilterMaturity = "new" | "maturing" | "established" | "unknown";
 export type CycleStatus = "not_started" | "cycling" | "verified" | "unknown";
 export type CycleMethod = "fishless" | "fish_in" | "unknown";
 
+/** One row of species.legal_by_state. Read through src/lib/au-legality.ts, which checks each field. */
+export interface StateLegalRecord {
+  j: string;
+  status: string;
+  note: string;
+  source_label: string;
+  source_url: string;
+  source_date: string;
+}
+
 export interface Species {
   id: string;
   /** Readable URL segment. Optional because saved drafts predate it. */
@@ -75,6 +85,10 @@ export interface Species {
   legal_source_url: string | null;
   legal_reviewed_on: string | null;
   legal_confidence: "verified" | "medium" | "incomplete";
+  /** State and territory listings; see src/lib/au-legality.ts. Optional because saved drafts predate it. */
+  legal_by_state?: StateLegalRecord[] | null;
+  /** The day the state and territory lists were checked for this fish. */
+  legal_states_reviewed_on?: string | null;
   care_source_label?: string | null;
   care_source_url?: string | null;
   care_reviewed_on?: string | null;

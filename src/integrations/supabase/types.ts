@@ -725,6 +725,8 @@ export type Database = {
           legal_in_australia: boolean
           legal_note: string | null
           legal_status: string
+          legal_by_state: Json
+          legal_states_reviewed_on: string | null
           long_finned: boolean
           min_group_size: number
           min_tank_litres: number
@@ -761,6 +763,8 @@ export type Database = {
           legal_in_australia?: boolean
           legal_note?: string | null
           legal_status?: string
+          legal_by_state?: Json
+          legal_states_reviewed_on?: string | null
           long_finned?: boolean
           min_group_size?: number
           min_tank_litres: number
@@ -796,6 +800,8 @@ export type Database = {
           legal_in_australia?: boolean
           legal_note?: string | null
           legal_status?: string
+          legal_by_state?: Json
+          legal_states_reviewed_on?: string | null
           long_finned?: boolean
           min_group_size?: number
           min_tank_litres?: number

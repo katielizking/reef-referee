@@ -1,3 +1,4 @@
+import { stateAddWarning, stateLegality } from "./au-legality";
 import type { Species } from "./types";
 
 /**
@@ -117,9 +118,9 @@ function summaryFor(kind: RegionalKind, sourceLabel: string, reviewed: string): 
     case "local_stock_only":
       return `${per} this fish is not on the federal permitted import list, so any sold in Australia must come from local breeding. Ask the shop where the fish came from, and check your state or territory rules.`;
     case "restricted":
-      return `${per} this fish is prohibited or restricted in Australia. Those rules may not apply where you live, so check local import and keeping laws before buying.`;
+      return `${per} this fish cannot be imported into Australia, and state and territory lists ban or restrict keeping it. Outside Australia other rules apply, so check the laws where you live before buying.`;
     case "native":
-      return `${per} this fish is native to Australia. Rules for collecting and keeping it vary by state and territory.`;
+      return `This fish is native to Australia, so it is not on the federal import list (${sourceLabel}, checked ${reviewed}). Rules for collecting and keeping it vary by state and territory.`;
   }
 }
 
@@ -153,6 +154,7 @@ export function regionalEvidence(s: Species): RegionalEvidence {
   }
 
   const kind = KIND_FROM_STATUS[s.legal_status];
+  const states = stateLegality(s);
   const sourceLabel = s.legal_source_label ?? "the Australian Government source";
   const reviewed = formatDate(s.legal_reviewed_on!);
   return {
@@ -163,14 +165,17 @@ export function regionalEvidence(s: Species): RegionalEvidence {
     kind,
     badge: BADGE[kind],
     importLabel: IMPORT_LABEL[importStatus as keyof typeof IMPORT_LABEL],
-    possessionLabel: POSSESSION_LABEL[s.legal_possession_status ?? "check_state_rules"],
+    possessionLabel: states.reviewed
+      ? states.headline
+      : POSSESSION_LABEL[s.legal_possession_status ?? "check_state_rules"],
     confidenceLabel: CONFIDENCE_LABEL[s.legal_confidence],
     reviewedLabel: reviewed,
     source: { label: sourceLabel, url: s.legal_source_url! },
     summary: summaryFor(kind, sourceLabel, reviewed),
     note: s.legal_note,
-    addWarning:
-      kind === "restricted"
+    addWarning: states.reviewed
+      ? stateAddWarning(s)
+      : kind === "restricted"
         ? "Australian reference data lists this fish as prohibited or restricted. This does not affect the welfare score. Check the rules where you live."
         : null,
   };

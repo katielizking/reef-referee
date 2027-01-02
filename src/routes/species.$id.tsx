@@ -46,6 +46,7 @@ import {
   type FitVerdict,
 } from "@/lib/species-fit";
 import { regionalEvidence, speciesEvidence, type EvidenceItem } from "@/lib/species-evidence";
+import { AU_LISTS_CHECKED_ON, stateLegality, type StateRow } from "@/lib/au-legality";
 
 /** Looks a species up by its readable slug, or by the UUID older links used. */
 const speciesByIdQuery = (id: string) =>
@@ -294,12 +295,91 @@ function LegalityEvidence({ s }: { s: Species }) {
         <p className="mt-3 text-sm text-muted-foreground">{regional.detail}</p>
       )}
 
+      <StateLegalityTable s={s} />
+
       <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
         These notes only cover Australia and may not apply where you live. Rules can also change, so
         check with your local fisheries or wildlife authority before buying, moving or collecting
         fish.
       </p>
     </section>
+  );
+}
+
+const STATE_STATUS_STYLE: Record<StateRow["status"], string> = {
+  banned: "rounded-full px-2.5 py-0.5 text-xs bg-coral/20 font-semibold text-foreground",
+  permit: "rounded-full px-2.5 py-0.5 text-xs bg-warn/20 font-semibold text-foreground",
+  protected_wild: "rounded-full px-2.5 py-0.5 text-xs bg-warn/10 font-semibold text-foreground",
+  check: "rounded-full px-2.5 py-0.5 text-xs bg-warn/10 font-semibold text-foreground",
+  none: "rounded-full px-2.5 py-0.5 text-xs bg-muted font-semibold text-muted-foreground",
+};
+
+function formatListDate(isoDate: string): string {
+  return new Date(`${isoDate}T00:00:00`).toLocaleDateString("en-AU", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function StateLegalityTable({ s }: { s: Species }) {
+  const legality = stateLegality(s);
+  const checked = formatListDate(legality.reviewedOn ?? AU_LISTS_CHECKED_ON);
+  const intro = legality.reviewed
+    ? `We read each state and territory's banned, noxious and threatened fish lists on ${checked}. This is a summary of those lists, not legal advice.`
+    : "We have not checked the state and territory lists for this fish yet. The lists we use for other fish are linked below.";
+  const introStyle = legality.reviewed ? "" : "rounded-xl bg-warn/10 p-3";
+  const linkStyle = "inline-flex items-center gap-1 text-xs text-primary hover:underline";
+  const noteStyle = "mt-1 text-xs text-muted-foreground";
+
+  return (
+    <div className="mt-5">
+      <h3 className="font-display text-base font-semibold text-foreground">
+        State and territory rules
+      </h3>
+      <p className={`mt-1 text-sm text-muted-foreground ${introStyle}`}>{intro}</p>
+
+      {legality.national && (
+        <div className="mt-3 rounded-xl bg-muted/50 p-3 text-sm">
+          <p className="font-semibold text-foreground">Australia-wide threatened species</p>
+          <p className="mt-1 text-muted-foreground">{legality.national.note}</p>
+          <a
+            href={legality.national.source_url}
+            target="_blank"
+            rel="noreferrer"
+            className={`mt-1 font-semibold ${linkStyle}`}
+          >
+            {legality.national.source_label} ({legality.national.source_date})
+            <ExternalLink className="h-3 w-3" aria-hidden />
+          </a>
+        </div>
+      )}
+
+      <ul className="mt-3 divide-y rounded-xl border">
+        {legality.rows.map((row) => (
+          <li key={row.code} className="p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-sm font-semibold text-foreground">
+                {row.name} ({row.code})
+              </span>
+              <span className={STATE_STATUS_STYLE[row.status]}>{row.label}</span>
+            </div>
+            {row.note && <p className="mt-1 text-sm text-foreground">{row.note}</p>}
+            {row.generalNote && <p className={noteStyle}>{row.generalNote}</p>}
+            <ul className="mt-1 space-y-0.5">
+              {row.sources.map((src) => (
+                <li key={src.url}>
+                  <a href={src.url} target="_blank" rel="noreferrer" className={linkStyle}>
+                    {src.label} ({src.version})
+                    <ExternalLink className="h-3 w-3" aria-hidden />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
